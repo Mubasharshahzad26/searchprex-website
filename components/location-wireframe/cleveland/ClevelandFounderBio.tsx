@@ -106,6 +106,26 @@ export default function ClevelandFounderBio() {
                   <CheckCircle2 className="h-3.5 w-3.5 text-neutral-800" />
                   Founder-led project review
                 </span>
+                <a
+                  href="https://clutch.co/profile/searchprex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                  aria-label="Verify SearchPrex's Clutch profile and reviews (opens in a new tab)"
+                >
+                  Clutch profile & reviews
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href="https://www.designrush.com/agency/profile/searchprex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                  aria-label="Verify SearchPrex's DesignRush profile and reviews (opens in a new tab)"
+                >
+                  DesignRush profile & reviews
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-4">
