@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Marquee from "@/components/Marquee";
+import { ExternalLink } from "lucide-react";
 
 const PRACTICE_AREAS = [
   "Personal injury",
@@ -10,8 +10,6 @@ const PRACTICE_AREAS = [
   "Workers' compensation",
   "Medical malpractice",
 ];
-
-const PARTNERS = ["Zapier", "CallRail", "Unbounce", "Lawmatics", "CosmoLex"];
 
 export default function ClevelandPracticeAreasStrip() {
   return (
@@ -35,34 +33,32 @@ export default function ClevelandPracticeAreasStrip() {
           </p>
         </div>
 
-        <div className="mt-7 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white py-4 shadow-sm">
-          <Marquee speed={36} fadeColor="#ffffff" className="min-w-0 max-w-full py-1">
+        <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <ul className="flex flex-wrap justify-center gap-2" aria-label="Practice areas supported">
             {PRACTICE_AREAS.map((practice) => (
-              <span
-                key={practice}
-                className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-slate-200 bg-slate-50 px-5 text-sm font-bold text-slate-800"
-              >
+              <li key={practice} className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-center text-sm font-bold text-slate-800">
                 {practice}
-              </span>
+              </li>
             ))}
-          </Marquee>
+          </ul>
         </div>
 
-        <div className="mt-7">
-          <p className="text-center text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-600">
-            Legal technology &amp; marketing partners
-          </p>
-          <div className="mt-3 min-w-0 overflow-hidden rounded-2xl border border-blue-950/10 bg-gradient-to-r from-[#0a2862] via-[#0d3b87] to-[#0a2862] py-4">
-            <Marquee speed={40} fadeColor="#0d3b87" className="min-w-0 max-w-full py-1">
-              {PARTNERS.map((partner) => (
-                <span
-                  key={partner}
-                  className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-white/20 bg-white px-5 text-sm font-extrabold text-blue-950 shadow-sm"
-                >
-                  {partner}
-                </span>
-              ))}
-            </Marquee>
+        <div className="mt-7 grid gap-5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-blue-900">
+              SearchPrex solution · Mohsin Tech delivery partner
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+              SearchPrex plans the intake-efficiency approach for Cleveland and Cuyahoga County law firms; Mohsin Tech handles the AI-based call-operator system.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 lg:justify-end">
+            <a href="https://clutch.co/profile/searchprex" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">
+              Find SearchPrex on Clutch <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+            <a href="https://www.designrush.com/agency/profile/searchprex" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 transition-colors hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">
+              Find SearchPrex on DesignRush <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

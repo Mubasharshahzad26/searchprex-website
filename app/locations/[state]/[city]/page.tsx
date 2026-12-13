@@ -939,7 +939,6 @@ function Schema({ page, url, stateHubHref }: { page: CityPage; url: string; stat
             { "@type": "City", name: "Beachwood" },
             { "@type": "City", name: "Shaker Heights" },
             { "@type": "City", name: "Westlake" },
-            { "@type": "City", name: "Akron" },
           ]
         : page.citySlug === "philadelphia"
         ? [
@@ -1027,7 +1026,10 @@ function Schema({ page, url, stateHubHref }: { page: CityPage; url: string; stat
           ],
     audience: {
       "@type": "Audience",
-      audienceType: `Law firms and attorneys in ${page.city}, ${page.state}`,
+      audienceType:
+        page.citySlug === "cleveland"
+          ? "Solo attorneys and law firms serving Cleveland and Cuyahoga County, Ohio"
+          : `Law firms and attorneys in ${page.city}, ${page.state}`,
     },
     ...(page.citySlug === "cleveland"
       ? {
