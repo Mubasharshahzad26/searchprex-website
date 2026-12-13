@@ -8,7 +8,6 @@ import {
   ArrowRight,
   ShieldCheck,
   Award,
-  Sparkles,
   ExternalLink,
   X,
   FileCheck2,
@@ -24,7 +23,6 @@ interface CertificateItem {
   expires: string;
   imgSrc: string;
   summary: string;
-  relevance: string;
 }
 
 const CERTIFICATES: CertificateItem[] = [
@@ -38,8 +36,6 @@ const CERTIFICATES: CertificateItem[] = [
     imgSrc: "/images/certificates/semrush-onpage-ai-search.webp",
     summary:
       "Semrush Academy coursework covering on-page SEO and evolving AI search experiences.",
-    relevance:
-      "Relevant to planning page structure, search intent, and useful on-page information.",
   },
   {
     title: "How to Optimize for Mobile: The CRAFT of Mobile SEO",
@@ -51,8 +47,6 @@ const CERTIFICATES: CertificateItem[] = [
     imgSrc: "/images/certificates/semrush-mobile-seo.webp",
     summary:
       "Semrush Academy coursework on mobile experience and optimization fundamentals.",
-    relevance:
-      "Relevant to reviewing mobile page usability and the path from search visit to contact.",
   },
 ];
 
@@ -60,11 +54,11 @@ export default function ClevelandFounderBio() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
 
   return (
-    <section className="border-b border-slate-200 bg-slate-50/70 py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+    <section className="border-b border-slate-200 bg-slate-50/70 py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 sm:space-y-12 sm:px-6 lg:px-8">
         
         {/* 1. Main Founder Bio Card */}
-        <div className="group overflow-hidden rounded-3xl border-2 border-slate-200 bg-white shadow-xl shadow-slate-100 transition-all duration-500 hover:shadow-2xl hover:shadow-sm hover:border-neutral-900/40">
+        <div className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-lg">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             
             {/* Left Image Column */}
@@ -137,7 +131,7 @@ export default function ClevelandFounderBio() {
         </div>
 
         {/* 2. Semrush Academy certificates */}
-        <div className="rounded-3xl border-2 border-slate-200 bg-white p-7 sm:p-10 shadow-lg">
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-slate-100">
             <div>
@@ -159,18 +153,20 @@ export default function ClevelandFounderBio() {
           </div>
 
           {/* Certificate Cards Grid */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <div className="mt-6 grid grid-cols-1 items-stretch gap-5 sm:mt-8 sm:gap-6 lg:grid-cols-2">
             {CERTIFICATES.map((cert) => (
               <div
                 key={cert.certId}
-                className="group relative rounded-2xl border-2 border-slate-200 bg-slate-50/50 p-6 flex flex-col justify-between transition-all duration-300 hover:border-neutral-900/60 hover:bg-white hover:shadow-xl"
+                className="group relative flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-5"
               >
                 <div>
                   
                   {/* Certificate Image Thumbnail with Click to Expand */}
-                  <div
+                  <button
+                    type="button"
                     onClick={() => setSelectedCert(cert)}
-                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 shadow-xs cursor-pointer group/img mb-5"
+                    aria-label={`View full certificate: ${cert.title}`}
+                    className="group/img relative mb-4 block aspect-[16/10] w-full cursor-zoom-in overflow-hidden rounded-xl border border-slate-200 bg-slate-900 text-left sm:mb-5"
                   >
                     <Image
                       src={cert.imgSrc}
@@ -186,41 +182,30 @@ export default function ClevelandFounderBio() {
                     <div className="absolute top-2.5 right-2.5 bg-neutral-950/80 backdrop-blur-xs text-white text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold border border-white/20">
                       ID: {cert.certId}
                     </div>
-                  </div>
+                  </button>
 
                   {/* Header Details */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <span className="min-w-0 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                       {cert.issuer} · {cert.examId}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
-                      <CheckCircle2 className="w-3 h-3" />
+                    <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-[10px] font-bold leading-snug text-emerald-700 sm:text-[11px]">
+                      <CheckCircle2 className="h-3 w-3 shrink-0" />
                       Active (Exp. {cert.expires})
                     </span>
                   </div>
 
-                  <h4 className="mt-2 text-lg sm:text-xl font-bold text-neutral-950 leading-snug">
+                  <h4 className="mt-2 text-lg font-bold leading-snug text-neutral-950 sm:text-xl">
                     {cert.title}
                   </h4>
 
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {cert.summary}
                   </p>
-
-                  <div className="mt-3 p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 space-y-1">
-                    <p className="font-semibold text-neutral-900 flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                      Cleveland Practice Impact:
-                    </p>
-                    <p className="text-slate-600 leading-relaxed">
-                      {cert.relevance}
-                    </p>
-                  </div>
-
                 </div>
 
                 {/* Bottom Action */}
-                <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-slate-200/80 pt-4 sm:flex-row sm:items-center">
                   <a
                     href={cert.imgSrc}
                     target="_blank"
@@ -245,15 +230,15 @@ export default function ClevelandFounderBio() {
 
       {/* 3. Certificate Lightbox Modal */}
       {selectedCert && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-neutral-950/85 backdrop-blur-sm">
-          <div className="relative w-full max-w-4xl rounded-2xl bg-white p-4 sm:p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-neutral-950/85 p-3 backdrop-blur-sm sm:p-6">
+          <div className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:p-6">
             
-            <div className="flex items-center justify-between pb-4 border-b border-slate-200 mb-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            <div className="mb-4 flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+              <div className="min-w-0">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
                   {selectedCert.issuer} · {selectedCert.category}
                 </span>
-                <h4 className="text-lg sm:text-xl font-bold text-neutral-950">
+                <h4 className="text-base font-bold text-neutral-950 sm:text-xl">
                   {selectedCert.title}
                 </h4>
               </div>
@@ -280,16 +265,16 @@ export default function ClevelandFounderBio() {
             </div>
 
             {/* Verification Metadata Footer */}
-            <div className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
-              <div className="flex items-center gap-3">
+            <div className="mt-4 flex flex-col gap-3 border-t border-slate-200 pt-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span>Awarded to: <strong className="text-neutral-950">Mubashar Sharif</strong></span>
-                <span>•</span>
-                <span>Certificate ID: <strong className="font-mono text-neutral-950">{selectedCert.certId}</strong></span>
-                <span>•</span>
+                <span aria-hidden="true">·</span>
+                <span>Certificate ID: <strong className="break-all font-mono text-neutral-950">{selectedCert.certId}</strong></span>
+                <span aria-hidden="true">·</span>
                 <span>Exam: <strong className="font-mono text-neutral-950">{selectedCert.examId}</strong></span>
               </div>
-              <div className="flex items-center gap-1.5 text-emerald-700 font-semibold">
-                <CheckCircle2 className="w-4 h-4" />
+              <div className="flex items-center gap-1.5 font-semibold text-emerald-700 sm:shrink-0">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>Verified Active through {selectedCert.expires}</span>
               </div>
             </div>

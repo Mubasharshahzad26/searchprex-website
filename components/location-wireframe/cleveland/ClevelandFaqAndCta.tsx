@@ -55,13 +55,23 @@ export default function ClevelandFaqAndCta({ faqs }: { faqs: ClevelandFaq[] }) {
         </div>
       </section>
 
-      <section className="bg-neutral-900 py-14 text-center text-white lg:py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Complimentary Cleveland SEO review</p>
-          <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">See where your firm can improve local visibility</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-slate-200">Share your firm website and priority practice area. Mubashar reviews each request and follows up with findings.</p>
-          <a href="#reality-check" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-bold text-neutral-950 hover:bg-slate-100">
-            Request a Cleveland SEO audit <ArrowRight className="h-4 w-4" />
+      <section className="overflow-hidden bg-neutral-950 px-4 py-12 text-center text-white sm:px-6 sm:py-16 lg:py-20">
+        <div className="mx-auto w-full max-w-3xl">
+          <p className="inline-flex max-w-full items-center justify-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-200 sm:text-xs">
+            Complimentary Cleveland SEO review
+          </p>
+          <h2 className="mx-auto mt-4 max-w-2xl text-balance text-2xl font-black leading-tight tracking-tight sm:text-3xl md:text-4xl">
+            See where your firm can improve local visibility
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Share your firm website and priority practice area. Mubashar reviews each request and follows up with findings.
+          </p>
+          <a
+            href="#reality-check"
+            className="mx-auto mt-6 inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-center text-sm font-bold leading-snug text-neutral-950 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 sm:w-auto sm:px-7 sm:text-base"
+          >
+            <span>Request a Cleveland SEO audit</span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </a>
         </div>
       </section>
