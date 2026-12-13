@@ -1,24 +1,29 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, PhoneCall, Route, UserRoundCheck } from "lucide-react";
+import { ArrowRight, Bell, CheckCircle2, Filter, MessageCircle, Settings2 } from "lucide-react";
 
 const SERVICE_AREAS = ["Cleveland", "Lakewood", "Parma", "Euclid", "Beachwood", "Shaker Heights", "Westlake"];
 
 const INTAKE_STEPS = [
   {
-    icon: PhoneCall,
-    title: "A prospective client calls",
-    detail: "The firm's existing phone and intake process stays at the center of the workflow.",
+    icon: Filter,
+    title: "Capture and filter new enquiries",
+    detail: "Leads from PPC and Meta Ads are collected and filtered using the firm's agreed practice-area, location, and routing criteria.",
   },
   {
-    icon: UserRoundCheck,
-    title: "An AI operator responds",
-    detail: "The call-handling flow can be scoped around the firm's agreed questions and routing rules.",
+    icon: Settings2,
+    title: "Approve the workflow before automation",
+    detail: "During onboarding, the firm reviews and approves qualification questions, message templates, follow-up timing, and escalation rules.",
   },
   {
-    icon: Route,
-    title: "The firm reviews the enquiry",
-    detail: "Information is routed to the firm's team for follow-up under its own intake and supervision process.",
+    icon: MessageCircle,
+    title: "Follow up through approved channels",
+    detail: "After approval, configured workflows can contact prospective clients by WhatsApp, SMS, and email, while call handling is scoped separately with the firm.",
+  },
+  {
+    icon: Bell,
+    title: "Keep attorneys informed",
+    detail: "Mobile notifications can share new-lead and follow-up status so attorneys and staff can monitor activity and step in when needed.",
   },
 ];
 
@@ -48,7 +53,7 @@ export default function ClevelandCodeslociTrialCard() {
               A more reliable first response for Cleveland law firm enquiries.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">
-              SearchPrex offers intake-efficiency planning for solo attorneys and small firms serving Cleveland and Cuyahoga County. Our delivery partner, Mohsin Tech, handles the AI-based call-operator system, which can be scoped around each firm's initial-response and enquiry-routing workflow.
+              SearchPrex designs the intake-efficiency solution for solo attorneys and law firms serving Cleveland and Cuyahoga County, with Codesloci as the intake-technology partner and Mohsin Tech handling the AI-based call-operator system. It brings paid leads, approved follow-up automation, and attorney visibility into one firm-defined workflow.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2" aria-label="Cleveland and Cuyahoga County service-area examples">
@@ -68,14 +73,14 @@ export default function ClevelandCodeslociTrialCard() {
               </Link>
               <p className="flex items-center gap-2 text-sm font-medium text-blue-100">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Scoped for the firm's services, hours, and routing needs
+                Firm-approved rules, with attorney visibility throughout
               </p>
             </div>
           </div>
 
           <div className="w-full min-w-0 rounded-2xl border border-white/20 bg-white p-5 text-slate-950 shadow-xl sm:p-7">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-blue-900">
-              How the intake workflow is planned
+              From paid lead to attorney-visible follow-up
             </p>
             <ol className="mt-5 space-y-4">
               {INTAKE_STEPS.map(({ icon: Icon, title, detail }, index) => (
@@ -96,12 +101,16 @@ export default function ClevelandCodeslociTrialCard() {
                 <p className="mt-1 text-sm font-extrabold text-slate-900">SearchPrex</p>
               </div>
               <div className="rounded-xl bg-slate-50 p-3">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">AI call-operator delivery</p>
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Intake technology partner</p>
+                <p className="mt-1 text-sm font-extrabold text-slate-900">Codesloci</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-3 sm:col-span-2">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">AI call-operator partner</p>
                 <p className="mt-1 text-sm font-extrabold text-slate-900">Mohsin Tech</p>
               </div>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-slate-500">
-              Call scripts, consent, recording, and escalation rules should be reviewed with the firm before setup.
+              Channels, integrations, consent language, call scripts, recording settings, and escalation rules are confirmed with the firm before activation. Automation follows the firm's approved workflow; it does not make legal decisions.
             </p>
           </div>
         </div>

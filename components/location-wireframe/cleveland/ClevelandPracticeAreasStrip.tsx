@@ -8,13 +8,13 @@ const PARTNERS = [
   {
     name: "Codesloci",
     role: "Intake-efficiency technology partner",
-    detail: "Supports the technology behind SearchPrex's intake-efficiency solution.",
+    detail: "Partner for the lead-filtering and approved follow-up workflow.",
     mark: "C",
   },
   {
     name: "Mohsin Tech",
     role: "AI call-operator delivery partner",
-    detail: "Supports the AI-based call-operator system used in the solution.",
+    detail: "Handles the solution's AI-based call-operator system.",
     mark: "M",
   },
 ];
