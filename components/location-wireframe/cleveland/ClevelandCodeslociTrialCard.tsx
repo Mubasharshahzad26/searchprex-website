@@ -12,13 +12,13 @@ const INTAKE_STEPS = [
   },
   {
     icon: Settings2,
-    title: "Approve the workflow before automation",
-    detail: "During onboarding, the firm reviews and approves qualification questions, message templates, follow-up timing, and escalation rules.",
+    title: "Review and approve during initial rollout",
+    detail: "In the first few days, attorneys review how leads are filtered and handled, then approve the qualification questions, message templates, follow-up timing, and escalation rules.",
   },
   {
     icon: MessageCircle,
     title: "Follow up through approved channels",
-    detail: "After approval, configured workflows can contact prospective clients by WhatsApp, SMS, and email, while call handling is scoped separately with the firm.",
+    detail: "Once the firm approves the workflow, configured automation can follow up with prospective clients by WhatsApp, SMS, and email; call handling is scoped separately with the firm.",
   },
   {
     icon: Bell,
