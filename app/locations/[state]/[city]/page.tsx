@@ -896,8 +896,8 @@ function FactPanel({
  * city, we are not located in it), and its provider is the one Organization
  * defined in lib/site-schema.ts rather than another inline copy of it.
  *
- * FAQPage carries every question the page renders, because that markup is what
- * makes these answers eligible to be quoted in an AI Overview.
+ * FAQPage mirrors the visible answers on the page. Structured data describes
+ * page content; it does not guarantee a search feature or AI citation.
  */
 function Schema({ page, url, stateHubHref }: { page: CityPage; url: string; stateHubHref: string | null }) {
   const service = {

@@ -62,13 +62,13 @@ export default function LocationLocalCaseStudies({ page }: { page: CityPage }) {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-slate-100 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-neutral-900 mb-3">
               <ShieldCheck className="h-3.5 w-3.5 text-neutral-900" />
-              <span>Verified Google Search Console &amp; GBP Proof</span>
+              <span>Verified project evidence</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-neutral-950">
-              Verified Local SEO Case Studies Behind Our {page.city} Framework
+              Local SEO Case Studies
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              The same Google Business Profile engineering, service-area entity architecture, and AI Overview citation protocols we deploy for {page.city}, {page.stateAbbr} law firms — backed by unedited Google Search Console and GBP Performance data.
+              These examples show work for businesses in other industries and locations. They are not Cleveland law firm results. Review the linked case study for its client, market, timeframe, and source data.
             </p>
           </div>
 
@@ -170,11 +170,11 @@ export default function LocationLocalCaseStudies({ page }: { page: CityPage }) {
           })}
         </div>
 
-        {/* E-E-A-T Independent Entity & Trust Verification Bar */}
+        {/* Independent company profiles */}
         <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-900 block">
-              E-E-A-T Independent Entity Verification
+              Company and founder profiles
             </span>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
               Verify SearchPrex and Founder Mubashar Sharif across independent directories and live Google Search Console video walkthroughs:
@@ -191,18 +191,6 @@ export default function LocationLocalCaseStudies({ page }: { page: CityPage }) {
                 C
               </span>
               <span>Clutch · Company Profile</span>
-              <ExternalLink className="h-3 w-3 text-slate-400" />
-            </a>
-            <a
-              href="https://www.trustpilot.com/review/searchprex.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-neutral-950 hover:border-neutral-900 transition-colors"
-            >
-              <span className="flex h-4 w-4 items-center justify-center rounded bg-neutral-900 text-[9px] font-black text-white">
-                T
-              </span>
-              <span>Trustpilot · 1 Verified Review</span>
               <ExternalLink className="h-3 w-3 text-slate-400" />
             </a>
             <a

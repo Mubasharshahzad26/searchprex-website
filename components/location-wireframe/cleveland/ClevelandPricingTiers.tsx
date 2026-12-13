@@ -1,19 +1,13 @@
 "use client";
 
 import React from "react";
-import { Check, ArrowRight, ShieldCheck, Sparkles, Gift } from "lucide-react";
-import { isBlackFridayOfferLive } from "@/lib/black-friday-offer";
-
-interface ClevelandPricingTiersProps {
-  onOpenModal?: () => void;
-}
+import { Check, ArrowRight, Sparkles, ExternalLink } from "lucide-react";
+import { CODESLOCI_SOLO_TRIAL_URL } from "@/lib/codesloci-offer";
 
 const TIERS = [
   {
     name: "Solo",
     price: "$1,200",
-    bfPrice: "$900",
-    bfSavings: "Save $300/mo (25% Off)",
     period: "/month",
     description: "Designed for solo practitioners dominating a single legal niche in Cleveland.",
     highlight: false,
@@ -22,6 +16,7 @@ const TIERS = [
       "1 primary practice area (e.g. Injury or Workers' Comp)",
       "Google Business Profile 3-pack optimization",
       "5 core Cuyahoga County ranking pages",
+      "Free 14-day Codesloci Intake Efficiency trial included",
       "Dynamic call tracking with Whisper attribution",
       "Monthly ROI and signed case ledger",
       "Direct email access to CEO Mubashar Sharif",
@@ -31,8 +26,6 @@ const TIERS = [
   {
     name: "Growth",
     price: "$1,800",
-    bfPrice: "$1,350",
-    bfSavings: "Save $450/mo (25% Off)",
     period: "/month",
     description: "Ideal for boutique 2–5 attorney firms expanding into suburbs and capturing AI search.",
     highlight: true,
@@ -50,8 +43,6 @@ const TIERS = [
   {
     name: "Firm",
     price: "$2,500",
-    bfPrice: "$1,875",
-    bfSavings: "Save $625/mo (25% Off)",
     period: "/month",
     description: "Full-scale market dominance for mid-size practices seeking to displace regional giants.",
     highlight: false,
@@ -68,16 +59,10 @@ const TIERS = [
   },
 ];
 
-export default function ClevelandPricingTiers({ onOpenModal }: ClevelandPricingTiersProps = {}) {
-  const isBlackFriday = isBlackFridayOfferLive();
-
+export default function ClevelandPricingTiers() {
   const handleCta = () => {
-    if (isBlackFriday && onOpenModal) {
-      onOpenModal();
-    } else {
-      const el = document.getElementById("reality-check");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
+    const el = document.getElementById("reality-check");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -92,7 +77,7 @@ export default function ClevelandPricingTiers({ onOpenModal }: ClevelandPricingT
             Cleveland Law Firm SEO Pricing
           </h2>
           <p className="mt-3 text-base sm:text-lg text-slate-600">
-            Unlike traditional agencies that demand rigid 12-month lock-ins, our{" "}
+            Choose a monthly scope based on your priority practice areas and service geography. See our{" "}
             <a href="/services/law-firm-seo" className="font-semibold text-neutral-900 underline hover:text-neutral-950">
               law firm SEO services
             </a>{" "}
@@ -127,39 +112,14 @@ export default function ClevelandPricingTiers({ onOpenModal }: ClevelandPricingT
                 </p>
 
                 <div className="mt-5 pb-5 border-b border-slate-100">
-                  {isBlackFriday ? (
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xl font-bold text-slate-400 line-through">
-                          {tier.price}
-                        </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-400/20 border border-amber-500/40 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-800">
-                          <Gift className="w-3 h-3 text-amber-600" />
-                          25% OFF
-                        </span>
-                      </div>
-                      <div className="flex items-baseline mt-1">
-                        <span className="font-mono text-4xl sm:text-5xl font-black text-neutral-950">
-                          {tier.bfPrice}
-                        </span>
-                        <span className="text-sm font-semibold text-slate-500 ml-1">
-                          {tier.period}
-                        </span>
-                      </div>
-                      <p className="text-xs font-bold text-amber-700 mt-1">
-                        {tier.bfSavings} for first 3 months
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="flex items-baseline">
-                      <span className="font-mono text-4xl sm:text-5xl font-black text-neutral-950">
-                        {tier.price}
-                      </span>
-                      <span className="text-sm font-semibold text-slate-500 ml-1">
-                        {tier.period}
-                      </span>
-                    </div>
-                  )}
+                  <div className="flex items-baseline">
+                    <span className="font-mono text-4xl sm:text-5xl font-black text-neutral-950">
+                      {tier.price}
+                    </span>
+                    <span className="text-sm font-semibold text-slate-500 ml-1">
+                      {tier.period}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="mt-6 space-y-3">
@@ -177,7 +137,7 @@ export default function ClevelandPricingTiers({ onOpenModal }: ClevelandPricingT
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-100">
+              <div className="mt-8 pt-6 border-t border-slate-100 space-y-2.5">
                 <button
                   onClick={handleCta}
                   className={`w-full inline-flex items-center justify-center gap-2 rounded-xl py-3.5 px-6 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer ${
@@ -186,16 +146,28 @@ export default function ClevelandPricingTiers({ onOpenModal }: ClevelandPricingT
                       : "border-2 border-slate-200 bg-slate-50 text-neutral-950 hover:border-neutral-900 hover:bg-white hover:scale-[1.01] active:scale-[0.99]"
                   }`}
                 >
-                  <span>{isBlackFriday ? `Claim Black Friday ${tier.name}` : tier.ctaLabel}</span>
+                  <span>{tier.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <p className="mt-2 text-[11px] text-center text-slate-400">
-                  Month-to-month · 30-day notice to pause · Zero hostage assets
-                </p>
+                {tier.name === "Solo" && (
+                  <a
+                    href={CODESLOCI_SOLO_TRIAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 py-2.5 px-4 text-xs font-bold text-emerald-900 transition-colors"
+                  >
+                    <span>Or Start Free 14-Day Solo Intake Trial (Codesloci)</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
             </div>
           ))}
         </div>
+
+        <p className="mt-6 text-center text-xs leading-relaxed text-slate-500">
+          All plans are billed monthly and described as month-to-month, with 30 days’ notice to pause. Confirm the final scope, deliverables, and terms in the written agreement.
+        </p>
 
       </div>
     </section>

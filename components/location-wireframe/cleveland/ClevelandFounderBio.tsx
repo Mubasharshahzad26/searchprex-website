@@ -37,9 +37,9 @@ const CERTIFICATES: CertificateItem[] = [
     expires: "16.11.2027",
     imgSrc: "/images/certificates/semrush-onpage-ai-search.webp",
     summary:
-      "Validates advanced methodology in AI Search, Google AI Overviews (GEO/AEO), entity-based semantic indexing, and search intent alignment.",
+      "Semrush Academy coursework covering on-page SEO and evolving AI search experiences.",
     relevance:
-      "Directly powers our Cleveland legal practice silos, helping Cuyahoga County law firms get cited by Gemini, ChatGPT, and Google AI Overviews.",
+      "Relevant to planning page structure, search intent, and useful on-page information.",
   },
   {
     title: "How to Optimize for Mobile: The CRAFT of Mobile SEO",
@@ -50,9 +50,9 @@ const CERTIFICATES: CertificateItem[] = [
     expires: "16.11.2027",
     imgSrc: "/images/certificates/semrush-mobile-seo.webp",
     summary:
-      "Validates mobile crawl budget optimization, responsive rendering speed, Core Web Vitals (LCP/INP), and mobile user journey design.",
+      "Semrush Academy coursework on mobile experience and optimization fundamentals.",
     relevance:
-      "Critical for emergency accident and arrest searches in Greater Cleveland, converting mobile searchers into immediate intake calls.",
+      "Relevant to reviewing mobile page usability and the path from search visit to contact.",
   },
 ];
 
@@ -98,25 +98,20 @@ export default function ClevelandFounderBio() {
               </h2>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Every Cleveland account is planned, audited, and reviewed personally. No junior interns, no offshore hand-offs: the person who inspects your Google Search Console profile and Cuyahoga County competitors is the exact specialist who designs and oversees your technical execution.
+                I personally review each Cleveland engagement, starting with the firm’s search visibility, priority practice areas, and the locations it serves.
               </p>
 
-              {/* Verified Trust Badges */}
+              {/* Credentials and review approach */}
               <div className="flex flex-wrap gap-2 pt-1">
-                {[
-                  "Semrush Academy Certified",
-                  "AI Search & LLM Citations Specialist",
-                  "5+ Years Law Firm & Local SEO",
-                  "Ohio MRPC Rule 7 Ethics Aligned",
-                ].map((badge, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:border-neutral-900/30 hover:scale-105 cursor-default"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-neutral-800" />
-                    <span>{badge}</span>
-                  </span>
-                ))}
+                <a href="/images/certificates/semrush-onpage-ai-search.webp" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-neutral-800" />
+                  Semrush Academy Certificates
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-neutral-800" />
+                  Founder-led project review
+                </span>
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-4">
@@ -141,20 +136,20 @@ export default function ClevelandFounderBio() {
           </div>
         </div>
 
-        {/* 2. Verified Industry Certifications (Google E-E-A-T Proof) */}
+        {/* 2. Semrush Academy certificates */}
         <div className="rounded-3xl border-2 border-slate-200 bg-white p-7 sm:p-10 shadow-lg">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-slate-100">
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-neutral-900 mb-2">
                 <FileCheck2 className="w-3.5 h-3.5 text-neutral-800" />
-                Semrush Certified · Google E-E-A-T Aligned
+                Semrush Academy Certificates
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
-                Verified Credentials: Certified SEO &amp; AI Search Specialist
+                Semrush Academy Credentials
               </h3>
               <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-                Google&apos;s Search Quality Rater Guidelines prioritize demonstrable Experience, Expertise, Authoritativeness, and Trustworthiness (E-E-A-T). Every strategy we execute for Cleveland practices is anchored in verified, industry-standard accreditations:
+                View the two current Semrush Academy certificates and their course topics. These credentials describe completed coursework; they are not a guarantee of rankings or client results.
               </p>
             </div>
             <div className="hidden lg:flex items-center gap-2 text-xs font-semibold text-slate-500 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 flex-shrink-0">
@@ -226,14 +221,15 @@ export default function ClevelandFounderBio() {
 
                 {/* Bottom Action */}
                 <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedCert(cert)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 hover:underline cursor-pointer"
+                  <a
+                    href={cert.imgSrc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 hover:underline"
                   >
-                    <span>View Official Verification</span>
+                    <span>Open certificate image</span>
                     <ExternalLink className="w-3.5 h-3.5" />
-                  </button>
+                  </a>
                   <span className="text-[11px] font-mono text-slate-600">
                     Mubashar Sharif
                   </span>

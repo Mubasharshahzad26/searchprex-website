@@ -1,50 +1,43 @@
 "use client";
 
 import React from "react";
-import { Check, X, ShieldAlert, Sparkles, TrendingUp } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 
 const COMPARISON_ROWS = [
   {
-    feature: "Speed to first leads",
-    ppc: "Fastest: inquiries often appear within days of campaign launch",
-    seo: "Measured: foundation built over initial months, then compounding indefinitely",
-    ppcWinner: true,
+    feature: "Time to visibility",
+    ppc: "Paid visibility can begin after campaign setup and approval. Timing and lead volume vary.",
+    seo: "Organic visibility usually takes sustained technical, content, and local work. Timing varies by site and competition.",
   },
   {
-    feature: "When you stop paying",
-    ppc: "Visibility stops instantly. The moment budget runs out, phone stops ringing.",
-    seo: "Published pages, domain authority, Google 3-pack rankings, and citations remain yours.",
-    seoWinner: true,
+    feature: "When work or spend pauses",
+    ppc: "Ads stop serving when the campaign is paused or its budget is exhausted.",
+    seo: "Published content remains, but rankings and local visibility can change and still need maintenance.",
   },
   {
-    feature: "Map Pack (3-pack) presence",
-    ppc: "Sponsored ads appear above it, but you don't build authentic map authority.",
-    seo: "Optimized Google Business Profile and local geofencing compete directly inside the 3-pack.",
-    seoWinner: true,
+    feature: "Local search",
+    ppc: "Eligible ad formats may appear in sponsored placements for selected searches.",
+    seo: "Local SEO can improve a firm's website and business-profile relevance; placement is not guaranteed.",
   },
   {
-    feature: "Google AI Overview citations",
-    ppc: "Not available through PPC. AI bots do not cite paid ad headlines as legal authorities.",
-    seo: "Engineered through answer-first content, llms.txt protocol, and verified entity mentions.",
-    seoWinner: true,
+    feature: "Content and AI search visibility",
+    ppc: "Paid ads buy placements in the ad inventory; they do not determine organic citations.",
+    seo: "Useful, accurate content may be eligible to appear in organic search and AI-generated results; inclusion is not assured.",
   },
   {
-    feature: "Brand mentions & local citations",
-    ppc: "None. Zero permanent footprint earned in Ohio directories or bar associations.",
-    seo: "Earned and documented across Ohio State Bar, Cleveland legal hubs, and regional news.",
-    seoWinner: true,
+    feature: "Measurement",
+    ppc: "Track campaign impressions, clicks, spend, and attributed inquiries where tracking is configured.",
+    seo: "Track organic and local impressions, clicks, and attributed inquiries where tracking is configured.",
   },
   {
-    feature: "Searcher trust & click share",
-    ppc: "Flagged with 'Sponsored' tags. Sophisticated clients frequently skip past ads.",
-    seo: "Organic rankings and reviews carry high perceived credibility and higher conversion rates.",
-    seoWinner: true,
+    feature: "Cost model",
+    ppc: "Advertisers set campaign budgets and may pay for clicks or other campaign outcomes.",
+    seo: "SEO is an ongoing service investment; rankings, traffic, and case volume are not guaranteed.",
   },
   {
-    feature: "Long-term cost trend",
-    ppc: "Escalates year after year as competitors bid up Cuyahoga County personal injury keywords.",
-    seo: "Predictable flat monthly fee. Cost per signed case drops as organic volume expands.",
-    seoWinner: true,
+    feature: "How to choose",
+    ppc: "Useful when a firm needs paid reach or wants to test a specific campaign.",
+    seo: "Useful for building a durable organic and local search foundation over time.",
   },
 ];
 
@@ -55,17 +48,17 @@ export default function ClevelandPpcVsSeoTable() {
         
         <div className="max-w-3xl">
           <span className="text-xs font-bold uppercase tracking-wider text-neutral-900">
-            03 · Why SEO instead of PPC
+            Channel comparison
           </span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-neutral-950 tracking-tight">
-            Google Ads (PPC) vs Organic SEO
+            Organic SEO and Google Ads serve different roles
           </h2>
           <p className="mt-3 text-base sm:text-lg text-slate-600">
-            PPC rents temporary clicks in volatile auctions. Our{" "}
+            Paid search and SEO can work together. The right mix depends on your goals, budget, and current lead quality. Learn about our{" "}
             <a href="/services/law-firm-seo" className="font-semibold text-neutral-900 underline hover:text-neutral-950">
-              modern law firm SEO
+              law firm SEO services
             </a>{" "}
-            builds permanent digital authority across Cuyahoga County courts that your practice owns forever:
+            and compare its scope with the paid campaigns you already run:
           </p>
         </div>
 
@@ -111,8 +104,8 @@ export default function ClevelandPpcVsSeoTable() {
           </div>
 
           <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-            <span>Market benchmark patterns based on Cuyahoga County legal search data.</span>
-            <span className="font-semibold text-neutral-900">SearchPrex recommends a blended transition, not an abrupt stop.</span>
+            <span>These are general channel characteristics, not a forecast for a particular firm.</span>
+            <span className="font-semibold text-neutral-900">Use attributed lead quality and cost to guide budget decisions.</span>
           </div>
         </div>
 
