@@ -16,7 +16,7 @@ const TIERS = [
       "1 primary practice area (e.g. Injury or Workers' Comp)",
       "Google Business Profile 3-pack optimization",
       "5 core Cuyahoga County ranking pages",
-      "Free 14-day Codesloci Intake Efficiency trial included",
+      "Optional free Codesloci Intake Efficiency trial",
       "Dynamic call tracking with Whisper attribution",
       "Monthly ROI and signed case ledger",
       "Direct email access to CEO Mubashar Sharif",
@@ -156,7 +156,7 @@ export default function ClevelandPricingTiers() {
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 py-2.5 px-4 text-xs font-bold text-emerald-900 transition-colors"
                   >
-                    <span>Or Start Free 14-Day Solo Intake Trial (Codesloci)</span>
+                    <span>Start the Free Codesloci Intake Trial</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}

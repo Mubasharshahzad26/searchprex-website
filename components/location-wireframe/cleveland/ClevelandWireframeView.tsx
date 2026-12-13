@@ -11,6 +11,8 @@ import ClevelandPpcVsSeoTable from "./ClevelandPpcVsSeoTable";
 import LocationLocalCaseStudies from "../LocationLocalCaseStudies";
 import ClevelandCodeslociStickyBar from "./ClevelandCodeslociStickyBar";
 import ClevelandPracticeDesksGrid from "./ClevelandPracticeDesksGrid";
+import ClevelandCodeslociTrialCard from "./ClevelandCodeslociTrialCard";
+import TrustStrap from "@/components/TrustStrap";
 
 interface ClevelandWireframeViewProps {
   page: CityPage;
@@ -21,6 +23,8 @@ export default function ClevelandWireframeView({ page }: ClevelandWireframeViewP
     <div className="w-full bg-white font-sans text-slate-900 selection:bg-neutral-900 selection:text-white">
       <ClevelandCodeslociStickyBar />
       <ClevelandHero />
+      <ClevelandCodeslociTrialCard />
+      <TrustStrap />
       <LocationLocalCaseStudies page={page} />
       <ClevelandFounderBio />
       <ClevelandPricingTiers />
