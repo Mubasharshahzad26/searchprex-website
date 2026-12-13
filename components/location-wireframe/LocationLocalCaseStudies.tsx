@@ -25,7 +25,13 @@ const FALLBACK_IMAGE_BY_CLIENT: Record<string, string> = {
   "kitchen-cabinets": "https://img.youtube.com/vi/zRcTc2HqDwU/hqdefault.jpg",
 };
 
-export default function LocationLocalCaseStudies({ page }: { page: CityPage }) {
+export default function LocationLocalCaseStudies({
+  page,
+  showIndependentProfiles = true,
+}: {
+  page: CityPage;
+  showIndependentProfiles?: boolean;
+}) {
   const prioritySlugs = STATE_PRIORITY_CLIENTS[page.stateSlug] || [
     "dolls-cleaning",
     "mammoth-roofing",
@@ -171,6 +177,7 @@ export default function LocationLocalCaseStudies({ page }: { page: CityPage }) {
         </div>
 
         {/* Independent company profiles */}
+        {showIndependentProfiles && (
         <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-900 block">
@@ -219,6 +226,7 @@ export default function LocationLocalCaseStudies({ page }: { page: CityPage }) {
             </a>
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -25,7 +25,7 @@ export default function ClevelandWireframeView({ page }: ClevelandWireframeViewP
       <ClevelandHero />
       <ClevelandPracticeAreasStrip />
       <ClevelandCodeslociTrialCard />
-      <LocationLocalCaseStudies page={page} />
+      <LocationLocalCaseStudies page={page} showIndependentProfiles={false} />
       <ClevelandFounderBio />
       <ClevelandPricingTiers />
       <ClevelandPracticeDesksGrid />
