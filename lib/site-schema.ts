@@ -73,15 +73,15 @@ const organization = {
     "https://en.wikipedia.org/wiki/Google_Search",
     "https://en.wikipedia.org/wiki/Core_Web_Vitals",
   ],
-  // Profiles that exist — the same list TrustStrap links to. G2, Crunchbase
-  // and DesignRush were here before their profiles were created (DesignRush
-  // returned 404); add each back on the day its profile goes live.
+  // Public profiles that identify SearchPrex. Only include profiles with a
+  // live company or agency page; do not imply ratings or reviews in schema.
   sameAs: [
     "https://www.wikidata.org/wiki/Q141611840",
     "https://www.linkedin.com/company/searchprex/",
     "https://www.youtube.com/@SearchPrex",
     "https://www.trustpilot.com/review/searchprex.com",
     "https://clutch.co/profile/searchprex",
+    "https://www.designrush.com/agency/profile/searchprex",
     "https://www.bbb.org/us/il/chicago/profile/searchprex",
     "https://www.goodfirms.co/company/searchprex",
   ],

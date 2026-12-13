@@ -84,8 +84,20 @@ export default function ClevelandHero() {
               SearchPrex provides law firm SEO in Cleveland, Ohio, for firms seeking stronger local and organic visibility. Plans start at $1,200 per month with month-to-month terms. Work can include Google Business Profile support, practice-area pages, Ohio-specific content, and call and form tracking. Request a complimentary review; turnaround is within 24 hours.
             </p>
 
-            {/* Secondary Action Links */}
+            {/* Primary SEO conversion and intake-solution path */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#reality-check"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-950 px-5 py-3 text-sm font-extrabold text-white shadow-md transition-colors hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              >
+                Request a Cleveland SEO review <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#cleveland-intake-efficiency"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-neutral-950 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              >
+                Explore intake efficiency
+              </a>
               <a
                 href="https://calendly.com/contact-searchprex/30min"
                 target="_blank"
@@ -93,7 +105,7 @@ export default function ClevelandHero() {
                 className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-neutral-950 border border-slate-300 font-semibold text-sm transition-all"
                 aria-label="Book a free 30-minute call with SearchPrex"
               >
-                Book a free 30-min call
+                Book an SEO call
               </a>
             </div>
 

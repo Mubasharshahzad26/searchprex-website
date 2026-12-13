@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { Check, ArrowRight, Sparkles, ExternalLink } from "lucide-react";
-import { CODESLOCI_SOLO_TRIAL_URL } from "@/lib/codesloci-offer";
+import { Check, ArrowRight, Sparkles } from "lucide-react";
 
 const TIERS = [
   {
@@ -16,7 +15,7 @@ const TIERS = [
       "1 primary practice area (e.g. Injury or Workers' Comp)",
       "Google Business Profile 3-pack optimization",
       "5 core Cuyahoga County ranking pages",
-      "Free 14-day Codesloci Intake Efficiency trial included",
+      "Optional intake-efficiency review; scope confirmed separately",
       "Dynamic call tracking with Whisper attribution",
       "Monthly ROI and signed case ledger",
       "Direct email access to CEO Mubashar Sharif",
@@ -149,17 +148,6 @@ export default function ClevelandPricingTiers() {
                   <span>{tier.ctaLabel}</span>
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </button>
-                {tier.name === "Solo" && (
-                  <a
-                    href={CODESLOCI_SOLO_TRIAL_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 py-2.5 px-4 text-xs font-bold text-emerald-900 transition-colors"
-                  >
-                    <span>Or Start Free 14-Day Solo Intake Trial (Codesloci)</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
               </div>
             </div>
           ))}
