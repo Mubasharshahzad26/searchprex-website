@@ -30,8 +30,8 @@ export default function ClevelandCodeslociTrialCard() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
-          <div className="max-w-3xl">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-12">
+          <div className="min-w-0 max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/25 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-blue-100">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               SearchPrex × Codesloci
@@ -68,16 +68,16 @@ export default function ClevelandCodeslociTrialCard() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/20 bg-white p-5 text-slate-950 shadow-2xl sm:p-7">
+          <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-white/20 bg-white p-4 text-slate-950 shadow-2xl sm:p-7">
             <p className="text-center text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-600">
               Codesloci works with your firm's stack
             </p>
-            <div className="mt-4 rounded-xl bg-slate-50 py-5">
-              <Marquee speed={32} fadeColor="#f8fafc" className="py-1">
+            <div className="mt-4 min-w-0 max-w-full overflow-hidden rounded-xl bg-slate-50 py-5">
+              <Marquee speed={32} fadeColor="#f8fafc" className="min-w-0 max-w-full py-1">
                 {STACK_TOOLS.map((tool) => (
                   <span
                     key={tool}
-                    className={`inline-flex min-h-10 items-center rounded-lg border px-4 text-sm font-bold shadow-sm ${
+                    className={`inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg border px-4 text-sm font-bold shadow-sm ${
                       tool === "Codesloci Intake Efficiency"
                         ? "border-blue-200 bg-blue-900 text-white"
                         : "border-slate-200 bg-white text-slate-800"
@@ -91,6 +91,22 @@ export default function ClevelandCodeslociTrialCard() {
             <p className="mt-4 text-center text-xs leading-relaxed text-slate-600">
               See the demo to check how AI-assisted intake fits your firm's current workflow.
             </p>
+            <div className="mt-5 grid min-w-0 grid-cols-1 gap-2 border-t border-slate-200 pt-4 sm:grid-cols-2">
+              <div role="group" className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5" aria-label="Clutch, 3 reviews">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <span className="text-base font-extrabold tracking-tight text-slate-800">Clutch</span>
+                  <span className="text-sm leading-none text-red-600" aria-hidden="true">★★★★★</span>
+                </div>
+                <p className="mt-1 text-[11px] font-medium text-slate-600">3 reviews</p>
+              </div>
+              <div role="group" className="min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2.5" aria-label="DesignRush, 3 reviews, 5 stars">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                  <span className="text-sm font-extrabold tracking-tight text-blue-900">DesignRush</span>
+                  <span className="text-sm leading-none text-amber-500" aria-hidden="true">★★★★★</span>
+                </div>
+                <p className="mt-1 text-[11px] font-medium text-slate-600">3 reviews · 5 stars</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
