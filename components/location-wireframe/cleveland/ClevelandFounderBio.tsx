@@ -12,6 +12,7 @@ import {
   X,
   FileCheck2,
   ZoomIn,
+  Linkedin,
 } from "lucide-react";
 
 interface CertificateItem {
@@ -106,6 +107,27 @@ export default function ClevelandFounderBio() {
                   <CheckCircle2 className="h-3.5 w-3.5 text-neutral-800" />
                   Founder-led project review
                 </span>
+                <a
+                  href="https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                  aria-label="View Mubashar Sharif's LinkedIn profile (opens in a new tab)"
+                >
+                  <Linkedin className="h-3.5 w-3.5 text-[#0A66C2]" aria-hidden="true" />
+                  Mubashar on LinkedIn
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://mubasharshahzad26.github.io/Mubashar-Shahzad-Senior-SEO-Analyst-/#case-studies"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                  aria-label="View Mubashar Sharif's SEO portfolio and case studies (opens in a new tab)"
+                >
+                  SEO portfolio &amp; case studies
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
                 <a
                   href="https://clutch.co/profile/searchprex"
                   target="_blank"
