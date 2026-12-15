@@ -7,6 +7,7 @@ export interface NewsSourceConfig {
   url: string;
   type: "rss" | "atom" | "rdf";
   defaultCategory: string;
+  authority: "official" | "editorial";
   enabled: boolean;
 }
 
@@ -21,6 +22,7 @@ export interface RawNewsItem {
   summary: string;
   contentHtml?: string;
   defaultCategory: string;
+  sourceAuthority: "official" | "editorial";
 }
 
 export const SEO_NEWS_SOURCES: NewsSourceConfig[] = [
@@ -30,6 +32,7 @@ export const SEO_NEWS_SOURCES: NewsSourceConfig[] = [
     url: "https://www.seroundtable.com/index.rdf",
     type: "rdf",
     defaultCategory: "SEO News — Technical",
+    authority: "editorial",
     enabled: true,
   },
   {
@@ -37,7 +40,35 @@ export const SEO_NEWS_SOURCES: NewsSourceConfig[] = [
     name: "Search Engine Journal",
     url: "https://www.searchenginejournal.com/feed/",
     type: "rss",
-    defaultCategory: "SEO News — AI SEO",
+    defaultCategory: "SEO News — AI Visibility",
+    authority: "editorial",
+    enabled: true,
+  },
+  {
+    id: "google-search-central",
+    name: "Google Search Central Blog",
+    url: "https://developers.google.com/search/blog/feed.xml",
+    type: "rss",
+    defaultCategory: "SEO News — Technical",
+    authority: "official",
+    enabled: true,
+  },
+  {
+    id: "google-search-docs",
+    name: "Google Search Documentation Updates",
+    url: "https://developers.google.com/search/updates/search_docs_updates.rss",
+    type: "rss",
+    defaultCategory: "SEO News — Technical",
+    authority: "official",
+    enabled: true,
+  },
+  {
+    id: "google-crawling-docs",
+    name: "Google Crawling Documentation Updates",
+    url: "https://developers.google.com/crawling/docs/changelog/crawling_docs_updates.rss",
+    type: "rss",
+    defaultCategory: "SEO News — Technical",
+    authority: "official",
     enabled: true,
   },
 ];
@@ -80,16 +111,24 @@ export async function fetchFeedItems(source: NewsSourceConfig): Promise<RawNewsI
       const contentEncoded = $el.find("content\\:encoded, content").first().text().trim();
 
       if (title && link) {
+        let parsedLink: URL;
+        try {
+          parsedLink = new URL(link.trim());
+          if (parsedLink.protocol !== "https:" || parsedLink.username || parsedLink.password) return;
+        } catch {
+          return;
+        }
         items.push({
           guid: guid || link,
           title: cleanText(title),
-          link: link.trim(),
+          link: parsedLink.toString(),
           sourceName: source.name,
           sourceId: source.id,
           publishedAt: parseDate(pubDate),
           summary: cleanText(description || contentEncoded).slice(0, 600),
           contentHtml: contentEncoded || description,
           defaultCategory: source.defaultCategory,
+          sourceAuthority: source.authority,
         });
       }
     });

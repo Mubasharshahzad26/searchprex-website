@@ -107,12 +107,18 @@ async function getPostData(rawSlug: string) {
           dbPost.slug === "local-seo-updates"
             ? LOCAL_SEO_NEWS_UPDATED_AT
             : dbPost.updatedAt.toISOString(),
-        author: {
-          name: dbPost.author || "Mubashar Sharif",
-          role: "Founder & SEO Strategist",
-          bio: "Founder & SEO Strategist at SearchPrex, specializing in Google search volatility, technical architecture, and Generative Engine Optimization (GEO).",
-          linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/",
-        },
+        author: dbPost.author === "SearchPrex News Desk"
+          ? {
+              name: "SearchPrex News Desk",
+              role: "Editorial Desk · AI-assisted analysis",
+              bio: "SearchPrex News Desk publishes AI-assisted summaries and analysis grounded in cited search-industry sources. Open the original source link on each article for the primary reporting.",
+            }
+          : {
+              name: dbPost.author || "Mubashar Sharif",
+              role: "Founder & SEO Strategist",
+              bio: "Founder & SEO Strategist at SearchPrex, specializing in Google search volatility, technical architecture, and Generative Engine Optimization (GEO).",
+              linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/",
+            },
         featured: false,
         heroImage:
           dbPost.slug === "local-seo-updates"
@@ -495,7 +501,9 @@ export default async function NewsSpokePage({ params }: { params: Promise<{ slug
           "@id": canonical,
         },
         isPartOf: { "@id": `${SITE}/#website` },
-        author: { "@id": `${SITE}/#founder` },
+        author: {
+          "@id": `${SITE}/${post.author.name === "SearchPrex News Desk" ? "#organization" : "#founder"}`,
+        },
         publisher: { "@id": `${SITE}/#organization` },
         ...(videoNodes.length > 0
           ? { video: videoNodes.map((v) => ({ "@id": v["@id"] })) }

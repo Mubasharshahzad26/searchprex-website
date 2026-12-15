@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function NewsAutopilotPage() {
-  const { items, poolStatus, settings, publishedToday } = await getNewsFeedItems();
+  const { items, poolStatus, settings, publishedToday, lastRun } = await getNewsFeedItems();
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold tracking-tight">SEO News Autopilot & Quality Lab</h1>
         <p className="text-sm text-muted-foreground">
-          Real-time SEO news aggregator, Gemini 30-key AI synthesis, quality inspection lab, and 1-click publishing.
+          Daily SEO news intake, editorial importance triage, source-grounded drafting, quality checks, and controlled publishing.
         </p>
       </div>
 
@@ -27,6 +27,7 @@ export default async function NewsAutopilotPage() {
         initialPoolStatus={poolStatus}
         initialSettings={settings}
         initialPublishedToday={publishedToday}
+        initialLastRun={lastRun}
       />
     </div>
   );

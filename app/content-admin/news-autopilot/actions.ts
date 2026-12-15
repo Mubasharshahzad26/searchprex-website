@@ -10,28 +10,31 @@ import { harvestLatestNews, EnrichedNewsItem } from "@/lib/autopilot-news/harves
 import { generateSEOArticle, GeneratedNewsArticle } from "@/lib/autopilot-news/generator";
 import { saveNewsArticle, SaveNewsOptions, SaveNewsResult } from "@/lib/autopilot-news/publisher";
 import {
-  AutopilotSettings,
   countNewsPublishedToday,
   readAutopilotSettings,
+  readAutopilotLastRun,
   writeAutopilotSettings,
 } from "@/lib/autopilot-news/settings";
+import type { AutopilotRunStatus, AutopilotSettings } from "@/lib/autopilot-news/settings";
 import { getPoolStatus } from "@/lib/gemini-pool";
 
 export async function getNewsFeedItems(): Promise<{
   items: EnrichedNewsItem[];
   poolStatus: any;
   settings: AutopilotSettings;
-  publishedToday: number;
+  publishedToday: number | null;
+  lastRun: AutopilotRunStatus | null;
 }> {
   await requireAdmin();
-  const [items, poolStatus, settings, publishedToday] = await Promise.all([
+  const [items, poolStatus, settings, publishedToday, lastRun] = await Promise.all([
     harvestLatestNews(),
     getPoolStatus().catch(() => null),
     readAutopilotSettings(),
     countNewsPublishedToday(),
+    readAutopilotLastRun(),
   ]);
 
-  return { items, poolStatus, settings, publishedToday };
+  return { items, poolStatus, settings, publishedToday, lastRun };
 }
 
 export async function generateNewsArticleAction(item: EnrichedNewsItem): Promise<GeneratedNewsArticle> {

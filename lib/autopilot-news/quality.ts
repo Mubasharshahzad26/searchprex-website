@@ -12,7 +12,7 @@
 // stale story always lands as a draft there.
 
 import type { GeneratedNewsArticle } from "./generator";
-import { MAX_NEWS_AGE_HOURS, MAX_SLUG_LENGTH, hoursSince } from "./config";
+import { MAX_NEWS_AGE_HOURS, MAX_SLUG_LENGTH, SEO_NEWS_CATEGORIES, hoursSince } from "./config";
 
 export type QualityStatus = "pass" | "warn" | "fail";
 
@@ -41,6 +41,9 @@ export type QualityInput = Pick<
   | "sourceUrl"
   | "sourceExcerpt"
   | "sourcePublishedAt"
+  | "category"
+  | "coverImage"
+  | "bodyImage"
 >;
 
 const REQUIRED_SECTIONS: Array<{ label: string; pattern: RegExp }> = [
@@ -144,7 +147,7 @@ export function checkArticleQuality(
   checks.push({
     id: "faq",
     label: "FAQ questions",
-    status: faqCount >= 2 ? "pass" : "warn",
+    status: faqCount >= 2 ? "pass" : "fail",
     detail: `${faqCount} question${faqCount === 1 ? "" : "s"} under Quick answers (2+ needed for FAQPage schema)`,
   });
 
@@ -163,8 +166,31 @@ export function checkArticleQuality(
   checks.push({
     id: "internal-links",
     label: "Internal links",
-    status: internal.size >= 2 ? "pass" : "warn",
+    status: internal.size >= 2 ? "pass" : "fail",
     detail: `${internal.size} distinct internal link${internal.size === 1 ? "" : "s"} (target 2–3)`,
+  });
+
+  const categoryOk = SEO_NEWS_CATEGORIES.includes(article.category as (typeof SEO_NEWS_CATEGORIES)[number]);
+  checks.push({
+    id: "category",
+    label: "News category",
+    status: categoryOk ? "pass" : "fail",
+    detail: categoryOk ? undefined : "Choose one of the eight supported SEO News categories.",
+  });
+
+  const coverOk = Boolean(article.coverImage?.startsWith("https://www.searchprex.com/"));
+  checks.push({
+    id: "cover-image",
+    label: "Branded cover image",
+    status: coverOk ? "pass" : "fail",
+    detail: coverOk ? undefined : "A SearchPrex-hosted cover image is required before live publication.",
+  });
+  const bodyImagePresent = Boolean(article.bodyImage) && body.includes(article.bodyImage) && /!\[[^\]]*\]\([^)]+\)/.test(body);
+  checks.push({
+    id: "body-image",
+    label: "Article illustration",
+    status: bodyImagePresent ? "pass" : "fail",
+    detail: bodyImagePresent ? undefined : "Include the generated editorial image in the article body.",
   });
 
   // Meta
@@ -182,7 +208,7 @@ export function checkArticleQuality(
   checks.push({
     id: "meta-title",
     label: "Meta title",
-    status: !metaTitle ? "fail" : metaTitleLength > 60 ? "warn" : "pass",
+    status: !metaTitle ? "fail" : metaTitleLength > 60 ? "fail" : "pass",
     detail: metaTitle ? `${metaTitleLength} characters with {month} expanded (max 60)` : "Empty",
   });
 
@@ -191,7 +217,7 @@ export function checkArticleQuality(
   checks.push({
     id: "meta-description",
     label: "Meta description",
-    status: !metaDescription ? "fail" : mdLength < 120 || mdLength > 160 ? "warn" : "pass",
+    status: !metaDescription ? "fail" : mdLength < 120 || mdLength > 160 ? "fail" : "pass",
     detail: metaDescription ? `${mdLength} characters (target 120–160)` : "Empty",
   });
 
