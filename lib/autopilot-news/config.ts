@@ -9,7 +9,24 @@
  * cron refuses anything past this age and a manual publish needs an explicit
  * sign-off.
  */
-export const MAX_NEWS_AGE_HOURS = 72;
+export const MAX_NEWS_AGE_HOURS = 12;
+
+export const SEO_NEWS_CATEGORIES = [
+  "SEO News — Technical",
+  "SEO News — AI Visibility",
+  "SEO News — Tools",
+  "SEO News — Ecommerce",
+  "SEO News — Law Firm",
+  "SEO News — Shopify",
+  "SEO News — WordPress",
+  "SEO News — USA",
+] as const;
+
+export type SeoNewsCategory = (typeof SEO_NEWS_CATEGORIES)[number];
+
+export function toNewsTag(category: string): string {
+  return category.split("—").pop()?.trim() || "SEO News";
+}
 
 export const MAX_SLUG_LENGTH = 80;
 

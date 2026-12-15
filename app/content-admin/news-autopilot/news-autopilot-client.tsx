@@ -37,7 +37,7 @@ import {
   saveNewsArticleAction,
   updateAutopilotSettings,
 } from "./actions";
-import type { AutopilotSettings } from "@/lib/autopilot-news/settings";
+import type { AutopilotRunStatus, AutopilotSettings } from "@/lib/autopilot-news/settings";
 import type { EnrichedNewsItem } from "@/lib/autopilot-news/harvester";
 import type { GeneratedNewsArticle } from "@/lib/autopilot-news/generator";
 import { checkArticleQuality } from "@/lib/autopilot-news/quality";
@@ -61,7 +61,8 @@ interface Props {
   initialItems: EnrichedNewsItem[];
   initialPoolStatus: any;
   initialSettings: AutopilotSettings;
-  initialPublishedToday: number;
+  initialPublishedToday: number | null;
+  initialLastRun: AutopilotRunStatus | null;
 }
 
 export function NewsAutopilotClient({
@@ -69,11 +70,13 @@ export function NewsAutopilotClient({
   initialPoolStatus,
   initialSettings,
   initialPublishedToday,
+  initialLastRun,
 }: Props) {
   const [items, setItems] = useState<EnrichedNewsItem[]>(initialItems);
   const [poolStatus, setPoolStatus] = useState<any>(initialPoolStatus);
   const [settings, setSettings] = useState<AutopilotSettings>(initialSettings);
   const [publishedToday, setPublishedToday] = useState(initialPublishedToday);
+  const [lastRun, setLastRun] = useState(initialLastRun);
 
   const [filterUncovered, setFilterUncovered] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -118,6 +121,7 @@ export function NewsAutopilotClient({
         if (data.poolStatus) setPoolStatus(data.poolStatus);
         setSettings(data.settings);
         setPublishedToday(data.publishedToday);
+        setLastRun(data.lastRun);
       } catch (err: any) {
         setErrorMsg("Failed to refresh news feeds: " + err.message);
       }
@@ -178,9 +182,14 @@ export function NewsAutopilotClient({
   };
 
   const handleToggleSetting = async (key: keyof AutopilotSettings, value: any) => {
+    const previous = settings;
     const updated = { ...settings, [key]: value };
     setSettings(updated);
-    await updateAutopilotSettings(updated);
+    const saved = await updateAutopilotSettings(updated);
+    if (!saved) {
+      setSettings(previous);
+      setErrorMsg("Could not save the autopilot setting. Your previous setting is still active.");
+    }
   };
 
   return (
@@ -208,9 +217,9 @@ export function NewsAutopilotClient({
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Gemini Key Pool</p>
                 <h3 className="text-2xl font-bold mt-1 text-emerald-500">
-                  {poolStatus?.activeKeys ?? 30}{" "}
+                  {poolStatus?.activeKeys ?? "—"}{" "}
                   <span className="text-xs text-muted-foreground font-normal">
-                    / {poolStatus?.totalKeys ?? 30} Active
+                    / {poolStatus?.totalKeys ?? "—"} Active
                   </span>
                 </h3>
               </div>
@@ -225,7 +234,7 @@ export function NewsAutopilotClient({
               <div>
                 <p className="text-sm font-medium text-muted-foreground">Published Today</p>
                 <h3 className="text-2xl font-bold mt-1">
-                  {publishedToday}{" "}
+                  {publishedToday === null ? "Unavailable" : publishedToday}{" "}
                   <span className="text-xs text-muted-foreground font-normal">/ {settings.dailyLimit} cap</span>
                 </h3>
               </div>
@@ -255,6 +264,25 @@ export function NewsAutopilotClient({
           </CardContent>
         </Card>
       </div>
+
+      <Card className="border-border bg-card">
+        <CardContent className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold">Latest automation run</p>
+            {lastRun ? (
+              <>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {lastRun.status.replaceAll("_", " ")} · {new Date(lastRun.at).toLocaleString()}
+                  {lastRun.importanceScore !== undefined ? ` · Importance ${lastRun.importanceScore}/100` : ""}
+                </p>
+                {lastRun.candidateTitle && <p className="mt-1 truncate text-xs text-muted-foreground">Story: {lastRun.candidateTitle}</p>}
+                {lastRun.message && <p className="mt-1 text-xs text-muted-foreground">{lastRun.message}</p>}
+              </>
+            ) : <p className="mt-1 text-sm text-muted-foreground">No run has been recorded yet.</p>}
+          </div>
+          {lastRun?.publishedUrl && <a className="shrink-0 text-sm font-semibold text-primary underline" href={lastRun.publishedUrl} target="_blank" rel="noreferrer">View published story</a>}
+        </CardContent>
+      </Card>
 
       {/* Autopilot Engine Settings Drawer */}
       <Card className="border-border bg-muted/40">
@@ -378,7 +406,7 @@ export function NewsAutopilotClient({
                   <Radio className="w-4 h-4 text-red-500 animate-pulse" /> Live SEO Feeds
                 </CardTitle>
                 <p className="text-xs text-muted-foreground mt-1">
-                  SERoundtable & Search Engine Journal live updates
+                  5 editorial and official source feeds · freshness window {MAX_NEWS_AGE_HOURS}h
                 </p>
               </div>
               <Badge variant="outline" className="text-xs">

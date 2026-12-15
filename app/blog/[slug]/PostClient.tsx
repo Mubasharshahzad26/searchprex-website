@@ -324,6 +324,7 @@ export default function PostClient({
   const postUrl = `https://www.searchprex.com${section.href}/${post.slug}`;
   const leadSource = `article:${section.href}/${post.slug}`;
   const isMubasharAuthor = post.author.name.toLowerCase().includes("mubashar");
+  const isNewsDeskAuthor = post.author.name === "SearchPrex News Desk";
   const isLocalUpdates = post.slug === "local-seo-updates";
   const newsBrief = post.slug === "local-seo-updates" ? localSeoNewsBrief(localSeoNewsUpdates) : null;
   const isLocalNewsSpoke = section.href === "/resources/news" && !isLocalUpdates && ((post.category || "").toLowerCase().includes("local") || LOCAL_NEWS_EXTRA_SLUGS.has(post.slug));
@@ -1115,8 +1116,10 @@ export default function PostClient({
             )}
  
             {/* Author bio with Mubashar Sharif Photo */}
-            <section aria-label={`About the author, ${post.author.name}`} className={`mt-10 flex flex-col gap-5 rounded-2xl border bg-gradient-to-br p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-7 ${post.slug === "mubashar-sharif-ecommerce-indexing-recovery" ? "border-emerald-200 from-emerald-50/80 to-white shadow-md" : "border-slate-200 from-slate-50 to-white shadow-sm"}`}>
-              <Link href={isMubasharAuthor ? "/author/mubashar-sharif" : "/experts"} aria-label={`Read ${post.author.name}'s author profile`} className={`relative h-24 w-24 shrink-0 rounded-full border bg-gradient-to-br from-emerald-50 to-white p-1 shadow-md sm:h-28 sm:w-28 ${post.slug === "mubashar-sharif-ecommerce-indexing-recovery" ? "border-emerald-700/30 ring-4 ring-emerald-700/10 sm:h-32 sm:w-32" : "border-emerald-800/20"}`}>
+            <section aria-label={isNewsDeskAuthor ? "About the SearchPrex News Desk" : `About the author, ${post.author.name}`} className={`mt-10 flex flex-col gap-5 rounded-2xl border bg-gradient-to-br p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-7 ${post.slug === "mubashar-sharif-ecommerce-indexing-recovery" ? "border-emerald-200 from-emerald-50/80 to-white shadow-md" : "border-slate-200 from-slate-50 to-white shadow-sm"}`}>
+              {isNewsDeskAuthor ? (
+                <div aria-hidden="true" className="grid h-24 w-24 shrink-0 place-items-center rounded-full border border-blue-100 bg-blue-50 text-xl font-black text-blue-900 sm:h-28 sm:w-28">SP</div>
+              ) : <Link href={isMubasharAuthor ? "/author/mubashar-sharif" : "/experts"} aria-label={`Read ${post.author.name}'s author profile`} className={`relative h-24 w-24 shrink-0 rounded-full border bg-gradient-to-br from-emerald-50 to-white p-1 shadow-md sm:h-28 sm:w-28 ${post.slug === "mubashar-sharif-ecommerce-indexing-recovery" ? "border-emerald-700/30 ring-4 ring-emerald-700/10 sm:h-32 sm:w-32" : "border-emerald-800/20"}`}>
                 <div className="relative h-full w-full overflow-hidden rounded-full ring-1 ring-slate-200">
                   <Image
                     src="/images/mubashar-sharif.jpg"
@@ -1129,17 +1132,17 @@ export default function PostClient({
                 <span title="Author profile" className="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-white text-emerald-800 shadow-sm ring-1 ring-emerald-800/15">
                   <CheckCircle className="h-4 w-4" aria-hidden="true" />
                 </span>
-              </Link>
+              </Link>}
               <div className="min-w-0 flex-1">
                 <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-800">Written &amp; reviewed by</span>
-                    <Link href={isMubasharAuthor ? "/author/mubashar-sharif" : "/experts"} className="text-lg font-black leading-tight text-slate-950 hover:text-emerald-800 sm:text-xl">{post.author.name}</Link>
-                    <p className="mt-1 text-sm font-semibold text-slate-700">{post.author.role} at SearchPrex</p>
+                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-800">{isNewsDeskAuthor ? "Editorial summary by" : "Written & reviewed by"}</span>
+                    <Link href={isNewsDeskAuthor ? "/resources/news" : isMubasharAuthor ? "/author/mubashar-sharif" : "/experts"} className="text-lg font-black leading-tight text-slate-950 hover:text-emerald-800 sm:text-xl">{post.author.name}</Link>
+                    <p className="mt-1 text-sm font-semibold text-slate-700">{isNewsDeskAuthor ? post.author.role : `${post.author.role} at SearchPrex`}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Link href={isMubasharAuthor ? "/author/mubashar-sharif" : "/experts"} className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition-colors hover:border-slate-500">
-                      Author profile
+                    <Link href={isNewsDeskAuthor ? "/resources/news" : isMubasharAuthor ? "/author/mubashar-sharif" : "/experts"} className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 transition-colors hover:border-slate-500">
+                      {isNewsDeskAuthor ? "SEO News archive" : "Author profile"}
                     </Link>
                     {(post.author.linkedIn || isMubasharAuthor) && (
                       <a href={post.author.linkedIn || "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-[#0a66c2]/10 px-3 py-1.5 text-xs font-bold text-[#0a66c2] transition-colors hover:bg-[#0a66c2]/20">

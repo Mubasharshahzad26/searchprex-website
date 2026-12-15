@@ -55,6 +55,8 @@ export type OgCard = {
   kicker?: string;
   /** The headline. Two short lines at most — this renders at 76px. */
   title: string;
+  /** Override for longer titles while keeping the existing cards unchanged. */
+  titleFontSize?: number;
   /** One supporting sentence. */
   subtitle: string;
   /**
@@ -64,7 +66,7 @@ export type OgCard = {
   footer?: string[];
 };
 
-export function renderOgCard({ eyebrow, kicker, title, subtitle, footer = [] }: OgCard) {
+export function renderOgCard({ eyebrow, kicker, title, titleFontSize = 76, subtitle, footer = [] }: OgCard) {
   const footerItems = [...footer, "searchprex.com"];
 
   return new ImageResponse(
@@ -113,7 +115,7 @@ export function renderOgCard({ eyebrow, kicker, title, subtitle, footer = [] }: 
         <div
           style={{
             display: "flex",
-            fontSize: "76px",
+            fontSize: `${titleFontSize}px`,
             fontWeight: 800,
             color: INK,
             lineHeight: 1.08,

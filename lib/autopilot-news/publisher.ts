@@ -11,6 +11,13 @@ import type { GeneratedNewsArticle } from "./generator";
 import { checkArticleQuality, type QualityCheck } from "./quality";
 import { sanitizeSlug } from "./config";
 import { submitToIndexNow } from "@/lib/indexnow";
+import {
+  claimNewsPublishLock,
+  countNewsPublishedToday,
+  readAutopilotSettings,
+  releaseNewsPublishLock,
+} from "./settings";
+import { toNewsTag } from "./config";
 
 const SITE = "https://www.searchprex.com";
 
@@ -81,6 +88,25 @@ export async function saveNewsArticle(
     }
   }
 
+  let publishLock: string | null = null;
+  if (opts.publishLive) {
+    publishLock = await claimNewsPublishLock();
+    if (!publishLock) return fail("Another news publication is in progress. Retry after it finishes.");
+
+    const [settings, publishedToday] = await Promise.all([
+      readAutopilotSettings(),
+      countNewsPublishedToday(),
+    ]);
+    if (publishedToday === null) {
+      await releaseNewsPublishLock(publishLock);
+      return fail("Today's news count could not be verified, so live publishing is paused.");
+    }
+    if (publishedToday >= settings.dailyLimit) {
+      await releaseNewsPublishLock(publishLock);
+      return fail(`Daily news cap reached (${publishedToday}/${settings.dailyLimit}). Save as draft or try tomorrow.`);
+    }
+  }
+
   try {
     const ownRow = opts.replaceSlug
       ? await db.marketingBlog.findUnique({ where: { slug: sanitizeSlug(opts.replaceSlug) } })
@@ -119,7 +145,7 @@ export async function saveNewsArticle(
 
     // The short feed item. newsDate is when the story broke, not when we wrote it up.
     const newsDate = article.sourcePublishedAt ? new Date(article.sourcePublishedAt) : new Date();
-    const tag = article.category.split("—").pop()?.trim() || "SEO News";
+    const tag = toNewsTag(article.category);
     const existingNews = await db.marketingNews.findFirst({
       where: { sourceHref: article.sourceUrl },
     });
@@ -187,5 +213,7 @@ export async function saveNewsArticle(
   } catch (err: any) {
     console.error("[news-publisher] Save failed:", err);
     return fail(err?.message || "Unknown error");
+  } finally {
+    if (publishLock) await releaseNewsPublishLock(publishLock);
   }
 }
