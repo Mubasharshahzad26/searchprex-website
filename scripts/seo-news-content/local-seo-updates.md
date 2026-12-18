@@ -1,7 +1,15 @@
-<div class="callout"><strong>Accuracy note:</strong> every date and figure on this page is taken from the primary announcement or from established trade coverage, linked in Sources at the foot of the article. Log last updated November 10, 2026. Where a number could not be traced to a named source, it is not published here.</div>
+<div class="callout"><strong>Accuracy note:</strong> every date and figure on this page is taken from the primary announcement or from established trade coverage, linked in Sources at the foot of the article. Log last updated December 19, 2026. Where a number could not be traced to a named source, it is not published here.</div>
 
 | Date | Update | Impact | Action |
 |------|--------|--------|--------|
+| Dec 18 | December 2026 core update concluded (started Dec 2) | Medium-High | Let data settle post-rollout; review organic landing pages |
+| Dec 18 | Business Profile Reviews API (`v1alpha`) released | Low (Dev/Agency) | Evaluate standalone `searchReviews` & `getReviewSummary` endpoints |
+| Dec 18 | Logos beside Order Online links on profiles | Low | Check direct ordering links and ensure a clean square favicon |
+| Dec 17 | Newly verified listings may take up to 30 days to display consistently | Low-Medium | Wait a full month after verification before diagnosing drops |
+| Dec 16 | January 2027 core update pre-announced (freshness focus) | Medium | Refresh stale service & location pages with thorough Q&A |
+| Dec 9 | December 2026 spam update concluded (started Dec 8) | Medium | Audit doorway/scaled pages if traffic dipped Dec 8–9 |
+| Nov 24 | Business Profile appeals simplified into a single form | High (Suspended) | Gather full proof before submitting your single appeal |
+| Nov 24 | November 2026 core update concluded (started Nov 10) | Medium-High | Compare pre- and post-rollout Search Console windows |
 | Nov 9 | Book Online buttons on some profiles without owner setup (observed) | Low-Medium | Click the button on your profile; fix or remove a link that fails |
 | Nov 6 | Gemini Business Profile tools reaching Workspace accounts | Low | Optional: ask your Workspace admin to enable Gemini |
 | Nov 6 | Message button beside Call on Google Maps | Low-Medium | Check your linked messaging channel and who answers it |
@@ -17,6 +25,78 @@
 Reverse chronological. Every entry carries a date, a source, and a label saying how well established it is.
 
 <div class="callout"><strong>How to read the labels.</strong> <strong>Confirmed</strong> — Google announced or stated it. <strong>Observed</strong> — the SEO community documented it and Google has not commented. <strong>Independent testing</strong> — a third party published its own methodology and results. Nothing enters this log without a date and a named source.</div>
+
+### December 18, 2026 — The December 2026 core update finishes rolling out
+
+**Confirmed.** Google closed the [December 2026 core update](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X) on the Search Status Dashboard on December 18. It was pre-announced on November 24 and rolled out starting December 2, focusing on multiple improvements to how systems understand and rank relevant content (including longer, more complex questions) and improving personalized results.
+
+- **What changed:** Broad global core update across all languages; completed roughly 16 days after rollout began on December 2.
+- **Who's affected:** All site types, including local business service and location pages competing on nuanced or personalized queries.
+- **What to do:** Avoid knee-jerk edits during holiday seasonality. Wait until post-rollout data stabilizes in Search Console, separate map pack from organic reports, and use `#December2026CoreUpdate` if submitting feedback.
+- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X).
+
+### December 18, 2026 — Google releases the Business Profile Reviews API (`v1alpha`)
+
+**Confirmed.** Google published an early-access `v1alpha` [Business Profile Reviews API](https://developers.google.com/my-business/content/reviews-api) (`businessprofilereviews.googleapis.com`), reported by Search Engine Roundtable on December 18. Compared to the legacy `v4.9` methods, it separates reviews into a standalone service with simplified location-based paths.
+
+- **What changed:** Introduces `locations.searchReviews` across multiple locations and a dedicated `locations.getReviewSummary` endpoint (average rating and review count), alongside list, get, and reply methods.
+- **Who's affected:** Local SEO software providers, multi-location brands, and agencies building custom review monitoring workflows.
+- **What to do:** No action is required for single-location owners. Developers should review the `v1alpha` docs before migrating off legacy endpoints, as alpha specs may change.
+- **Source:** [Google Business Profile APIs](https://developers.google.com/my-business/content/reviews-api) and [Search Engine Roundtable](https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html).
+
+### December 18, 2026 — Business logos appear beside Order Online links
+
+**Observed.** Search Engine Roundtable reported on December 18 that businesses can display their logo next to direct "Order online" links in Google local results and Business Profiles rather than a generic globe icon.
+
+- **What changed:** Direct ordering links tied to a business's own website can render the site's favicon/logo alongside the link.
+- **Who's affected:** Restaurants and local businesses using direct ordering links on their Business Profile.
+- **What to do:** Confirm your direct ordering link resolves cleanly and ensure your website serves a clear square favicon.
+- **Source:** [Search Engine Roundtable](https://www.seroundtable.com/google-local-order-online-logo-links-42788.html).
+
+### December 17, 2026 — Newly verified listings may take up to 30 days to display consistently
+
+**Confirmed.** Search Engine Roundtable reported on December 17 that Google now states it can take up to 30 days for a new or recently verified Business Profile to appear consistently across Google Search and Google Maps results.
+
+- **What changed:** Clarified post-verification timeline before a new listing stabilizes across surfaces.
+- **Who's affected:** Newly opened businesses, new locations, and recently verified profiles.
+- **What to do:** Wait a full month after verification before opening support tickets or diagnosing visibility problems. Keep profile details, categories, and website NAP accurate during that window.
+- **Source:** [Search Engine Roundtable](https://www.seroundtable.com/google-maps-listings-30-days-42780.html).
+
+### December 16, 2026 — Google pre-announces the January 2027 core update
+
+**Confirmed.** On December 16, while the December 2026 core update was still rolling out, Google pre-announced the [January 2027 core update](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp) on the Search Status Dashboard. It applies globally across all languages and targets improvements in how Google evaluates **freshness**, particularly for longer, more complex questions.
+
+- **What changed:** An unusual back-to-back core update pre-announcement scheduled for January 2027.
+- **Who's affected:** All websites, with extra weight on local guides, service pages, and content addressing multi-part customer questions.
+- **What to do:** Audit key service and city pages for outdated dates, thin sections, or unanswered buyer questions before January begins.
+- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp).
+
+### December 9, 2026 — The December 2026 spam update concludes
+
+**Confirmed.** Google released the [December 2026 spam update](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) on December 8 and marked it complete on December 9 — roughly one day and four hours later. It is the **fifth** confirmed spam update of 2026 and overlapped with the December core update.
+
+- **What changed:** Fast global spam update across all languages. Google again published no list of targeted techniques.
+- **Who's affected:** Sites violating Google's spam policies — including local doorway pages, scaled thin city templates, or deceptive review practices.
+- **What to do:** Check Search Console for manual actions and compare organic traffic specifically around December 8–9 separately from the broader December core update window.
+- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z).
+
+### November 24, 2026 — Google simplifies Business Profile appeals into a single form
+
+**Confirmed.** Search Engine Roundtable reported on November 24 that Google replaced the multi-step Business Profile appeals workflow with a single form, making suspension and reinstatement submissions faster and simpler.
+
+- **What changed:** Streamlined single-screen submission flow instead of clicking through multiple steps.
+- **Who's affected:** Suspended or disabled Business Profiles submitting a reinstatement appeal.
+- **What to do:** Because Google's strict single-appeal rules still apply, gather every supporting document (registration, utility bill, signage proof) *before* opening and submitting the simplified form.
+- **Source:** [Search Engine Roundtable](https://www.seroundtable.com/google-business-profiles-appeals-form-simplified-42593.html).
+
+### November 24, 2026 — The November 2026 core update concludes
+
+**Confirmed.** Google confirmed on the Search Status Dashboard that the [November 2026 core update](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc) began November 10 and finished rolling out on November 24 after 14 days globally across all languages.
+
+- **What changed:** Broad core ranking reassessment affecting organic web results worldwide.
+- **Who's affected:** Local businesses whose websites moved between November 10 and November 24.
+- **What to do:** Note that the December core update followed only eight days later (December 2), so evaluate late-year visibility across the combined November–December baseline.
+- **Source:** [Google Search Status Dashboard](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc).
 
 ### November 9, 2026 — Book Online buttons appear on some profiles without owner setup
 
@@ -131,11 +211,11 @@ The practical consequence for local SEO: you can no longer seed your own questio
 
 ### Did Google confirm a local algorithm update in 2026?
 
-No. Google announced no local-specific algorithm update in 2026. It confirmed core updates in March and May, spam updates in March, June, August and September, and a Discover core update in February. Local businesses were reassessed inside those broad updates, but there is no separate "local update" to attribute a ranking change to.
+No. Google announced no local-specific algorithm update in 2026. It confirmed core updates in March, May, November and December (plus pre-announced the January 2027 core update on December 16), spam updates in March, June, August, September and December, and a Discover core update in February. Local businesses were reassessed inside those broad updates, but there is no separate "local update" to attribute a ranking change to.
 
 ### What are the latest local SEO updates?
 
-The most recent confirmed changes: on September 23, 2026 Google documented that Business Profile owners have four days to accept or reject a suggested edit before Google may publish it, and the September 2026 spam update, which began rolling out on September 24, has since concluded after a 14-day rollout. Google Maps has also been seen requiring a signed-in account to read all of a profile's reviews (observed September 30, not confirmed by Google). Earlier: repeated bilingual business names stopped being permitted on August 10, and a photo-based verification method appeared in early September. The dated record is above.
+As of December 18, 2026, the most recent updates are: the December 2026 core update concluded on December 18 (started December 2), Google launched the standalone Business Profile Reviews API (`v1alpha`) on December 18, business logos were reported next to direct Order Online links on December 18, and Google updated guidance saying newly verified profiles can take up to 30 days to display consistently (December 17). Google also pre-announced the January 2027 core update on December 16 (focusing on freshness), concluded the December 2026 spam update on December 9, and simplified Business Profile appeals into a single form on November 24. The full dated record is above.
 
 ### Why did my map pack ranking drop when organic stayed flat?
 
@@ -159,13 +239,13 @@ We separate this page into two parts: what the confirmed 2026 record supports, a
 
 ### Local businesses were inside every broad update this year
 
-The [March and May 2026 core updates](/resources/news/google-algorithm-updates) were broad — they reassess how well content serves queries across all site types, local businesses included. Google's standing guidance applies unchanged: there is no specific fix for a core update, and the largest recoveries tend to arrive with the next core update rather than between them.
+The [March, May, November and December 2026 core updates](/resources/news/google-algorithm-updates) were broad — they reassess how well content serves queries across all site types, local businesses included. Google also pre-announced the January 2027 core update on December 16, emphasizing freshness for longer, more complex questions. Google's standing guidance applies unchanged: there is no specific fix for a core update, and the largest recoveries tend to arrive with the next core update rather than between them.
 
-### Four spam updates raise the stakes on local spam tactics
+### Five spam updates raise the stakes on local spam tactics
 
-Google confirmed spam updates in March, June, August and September 2026 — a higher cadence than the one or two per year that had become normal. The September update concluded on October 8 after a 14-day rollout. Google published no list of targeted techniques for any of them.
+Google confirmed spam updates in March, June, August, September and December 2026 — a much higher cadence than the one or two per year that had become normal. The September update concluded on October 8 after a 14-day rollout, and the December update concluded on December 9 after roughly a day. Google published no list of targeted techniques for any of them.
 
-This matters disproportionately in local because the classic local spam tactics are exactly what the <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">spam policies</a> describe: keyword-stuffed business names, fake or gated reviews, lead-generation sites posing as local providers, doorway pages spun up per city with no real differentiation. If a local site lost visibility around one of those four windows, the first question is which policy it is violating — not how to improve content generally.
+This matters disproportionately in local because the classic local spam tactics are exactly what the <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener noreferrer">spam policies</a> describe: keyword-stuffed business names, fake or gated reviews, lead-generation sites posing as local providers, doorway pages spun up per city with no real differentiation. If a local site lost visibility around one of those five windows, the first question is which policy it is violating — not how to improve content generally.
 
 ### Discover now favours locally relevant content explicitly
 
@@ -177,7 +257,7 @@ None of the following is a documented Google ranking factor. It is what we do fo
 
 - **Complete the Google Business Profile properly.** Categories, services, service areas, hours, attributes, real photos. Not because a leaked "completeness score" exists, but because incomplete profiles give both users and Google less to match a query against.
 - **Earn reviews continuously and legitimately, and reply to them.** Review gating — soliciting only from happy customers — violates Google's policies regardless of any ranking effect. Steady, genuine review flow is both safer and more durable than campaign spikes.
-- **Build genuinely differentiated location pages.** Real service detail, real local specifics, real proof. A template with the city name swapped is a doorway page under Google's own definition, and there have been four spam updates this year.
+- **Build genuinely differentiated location pages.** Real service detail, real local specifics, real proof. A template with the city name swapped is a doorway page under Google's own definition, and there have been five spam updates this year.
 - **Keep the profile actively maintained.** Fresh photos, current hours, accurate services — and answer suggested-edit notifications within the four-day window. Cheap to do, and it removes a category of avoidable problem. Our [Google Business Profile checklist](/resources/google-business-profile-checklist) walks through it.
 - **Get NAP consistency right** across the site, the profile and major directories. Unglamorous and still worth doing.
 
@@ -189,7 +269,7 @@ Legal practices face specific exposure under the changes documented above:
 
 - **The four-day suggested-edit window requires designated monitoring.** Law firm profiles are frequent targets for competitor edits — particularly suggested category changes (e.g., from "Personal Injury Attorney" to a broader or incorrect category), altered intake phone numbers, or changed office hours. If firm staff do not review Google's notifications within four days, Google can publish those suggestions automatically. A single designated administrator must monitor notifications daily.
 - **Review sign-in shifts weight to visible top testimonials.** With signed-out users on Google Maps restricted from scrolling all reviews or filtering to newest, the first few reviews Google displays bear the brunt of client first impressions. Law firms should ensure steady, legitimate review acquisition and showcase verifiable client testimonials directly on relevant practice area pages.
-- **City and practice area doorway pages are at heightened risk.** Law firms commonly generate near-duplicate location pages for adjacent municipalities (e.g., "Car Accident Lawyer in City A", "Car Accident Lawyer in City B"). With four spam updates concluded in 2026 targeting scaled thin content and doorway patterns, templated city landing pages without genuine local case results, office presence, or jurisdiction-specific legal substance carry substantial organic risk. See our [Cleveland, OH Law Firm SEO case framework](/locations/ohio/cleveland) for an example of how distinct county court silos, local statutory procedures, and verified case attribution differ from risky doorway templates.
+- **City and practice area doorway pages are at heightened risk.** Law firms commonly generate near-duplicate location pages for adjacent municipalities (e.g., "Car Accident Lawyer in City A", "Car Accident Lawyer in City B"). With five spam updates concluded in 2026 targeting scaled thin content and doorway patterns, templated city landing pages without genuine local case results, office presence, or jurisdiction-specific legal substance carry substantial organic risk. See our [Cleveland, OH Law Firm SEO case framework](/locations/ohio/cleveland) for an example of how distinct county court silos, local statutory procedures, and verified case attribution differ from risky doorway templates.
 
 ## What to do if local visibility dropped in 2026
 
@@ -205,6 +285,15 @@ The short version is below. For the full diagnosis — suspensions, edits, revie
 
 ## Sources
 
+- <a href="https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X" target="_blank" rel="noopener noreferrer">December 2026 core update — Google Search Status Dashboard, December 18, 2026</a>
+- <a href="https://developers.google.com/my-business/content/reviews-api" target="_blank" rel="noopener noreferrer">Business Profile Reviews API (v1alpha) — Google Business Profile APIs</a>
+- <a href="https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html" target="_blank" rel="noopener noreferrer">New Google Business Profiles Reviews API (v1alpha) — Search Engine Roundtable, December 18, 2026</a>
+- <a href="https://www.seroundtable.com/google-local-order-online-logo-links-42788.html" target="_blank" rel="noopener noreferrer">Google Local Order Online Logo Links — Search Engine Roundtable, December 18, 2026</a>
+- <a href="https://www.seroundtable.com/google-maps-listings-30-days-42780.html" target="_blank" rel="noopener noreferrer">Newly Verified Business Listings May Take Up To 30 Days To Show Consistently In Google Search Results — Search Engine Roundtable, December 17, 2026</a>
+- <a href="https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp" target="_blank" rel="noopener noreferrer">January 2027 core update — Google Search Status Dashboard, December 16, 2026</a>
+- <a href="https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z" target="_blank" rel="noopener noreferrer">December 2026 spam update — Google Search Status Dashboard, December 9, 2026</a>
+- <a href="https://www.seroundtable.com/google-business-profiles-appeals-form-simplified-42593.html" target="_blank" rel="noopener noreferrer">Google Business Profiles Appeals Form Simplified — Search Engine Roundtable, November 24, 2026</a>
+- <a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc" target="_blank" rel="noopener noreferrer">November 2026 core update — Google Search Status Dashboard, November 24, 2026</a>
 - <a href="https://www.seroundtable.com/google-business-profiles-adding-booking-links-42477.html" target="_blank" rel="noopener noreferrer">Google Adding Booking Links To Business Profiles Automatically? — Search Engine Roundtable</a>
 - <a href="https://www.searchenginejournal.com/google-gemini-business-profile-workspace-2/596120/" target="_blank" rel="noopener noreferrer">Google Gemini Business Profile Tools Are Coming To Workspace — Search Engine Journal</a>
 - <a href="https://support.google.com/business/thread/476642299?hl=en" target="_blank" rel="noopener noreferrer">Google Small Business Bulletin — Google Business Profile Community</a>
