@@ -36,6 +36,322 @@ export interface StaticNewsSpoke {
 
 export const staticNewsSpokes: StaticNewsSpoke[] = [
   {
+    slug: "google-december-2026-core-update-january-2027-local-seo",
+    category: "SEO News — Local",
+    subcategory: "Google Search & Local SEO",
+    title: "December 2026 Core Update Finishes as Google Pre-Announces January 2027 Freshness Update",
+    metaTitle: "Dec 2026 Core Update Done & Jan 2027 Update: Local SEO",
+    metaDescription: "Google finished its Dec 2026 core update on Dec 18 and pre-announced the Jan 2027 core update focused on freshness. Here is what local sites should check.",
+    excerpt: "Google completed the December 2026 core update on December 18—days after pre-announcing a January 2027 core update focused on freshness for longer, more complex questions. Here is a practical checklist for local businesses.",
+    readTime: "6-minute read",
+    date: "2026-12-19",
+    dateModified: "2026-12-19T05:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Search, local SEO and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/about/founder-hands-on-strategy-desk.webp",
+    tags: ["Google core update", "December 2026 core update", "January 2027 core update", "Local SEO"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- Google closed the **December 2026 broad core update** on the Search Status Dashboard on **December 18, 2026**, after starting the rollout on **December 2** (pre-announced November 24).
+- On **December 16**, two days before closing December's rollout, Google pre-announced the **January 2027 core update**, emphasizing **freshness**—especially for longer, more complex questions.
+- Three overlapping confirmed updates landed inside six weeks (November 10–24 core, December 8–9 spam, December 2–18 core). Separate Google Business Profile metrics from organic Search Console data before making site changes.
+
+## Confirmed late-2026 and January 2027 timeline
+
+Every date below comes directly from Google's Search Status Dashboard:
+
+| Update | Start | End | Stated focus |
+|---|---|---|---|
+| November 2026 core update | Nov 10, 2026 | Nov 24, 2026 | Broad core ranking improvements (global, all languages) |
+| December 2026 spam update | Dec 8, 2026 | Dec 9, 2026 | Global spam update (fifth confirmed spam update of 2026) |
+| December 2026 core update | Dec 2, 2026 | Dec 18, 2026 | Better understanding longer, more complex questions & personalized results |
+| January 2027 core update | Scheduled Jan 2027 | Pre-announced Dec 16, 2026 | Freshness, particularly for longer, more complex questions |
+
+Google also activated \`#December2026CoreUpdate\` for Search Console feedback submissions.
+
+## What this means for local businesses
+
+Neither core update announcement identifies a local-only or Google Maps ranking update. However, local service businesses compete on both **organic location/service pages** and **personalized local results**, which are directly affected by broad core reassessments.
+
+1. **Do not react during holiday seasonality.** Wait for post-rollout performance to settle past late December before attributing swings to one update.
+2. **Isolate organic from Map Pack.** Compare Search Console clicks and impressions for service and city pages separately from Business Profile calls, website clicks, and directions.
+3. **Check December 8–9 separately.** If a steep drop occurred specifically around December 8–9, review your pages against Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) for doorway city templates or scaled thin content—see our [December 2026 spam update local checklist](/resources/news/google-december-2026-spam-update-local-seo).
+4. **Prepare for January's freshness focus.** Refresh key service and city pages with current dates, clear answers to multi-part buyer questions, accurate pricing/process details, and verified local proof instead of rewriting URLs or churning empty timestamps.
+
+For the full chronological tracker, visit our [Local SEO News & Updates hub](/resources/news/local-seo-updates).
+
+## Sources
+
+- [December 2026 core update](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X) — Google Search Status Dashboard, December 18, 2026.
+- [January 2027 core update](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp) — Google Search Status Dashboard, December 16, 2026.
+- [December 2026 spam update](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) — Google Search Status Dashboard, December 9, 2026.
+- [November 2026 core update](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc) — Google Search Status Dashboard, November 24, 2026.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Search updates, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-december-2026-core-update-january-2027-local-seo",
+    schemaType: "NewsArticle",
+    ogTitle: "Dec 2026 Core Update Done & Jan 2027 Update: Local SEO",
+    ogDescription: "Google finished its Dec 2026 core update on Dec 18 and pre-announced the Jan 2027 freshness update. Verified timeline and local SEO checklist.",
+    twitterTitle: "Dec 2026 Core Update Done & Jan 2027 Freshness Update",
+    twitterDescription: "Confirmed dates from Google's Search Status Dashboard and practical steps for local businesses before January."
+  },
+  {
+    slug: "google-business-profile-reviews-api-v1alpha",
+    category: "SEO News — Local",
+    subcategory: "Google Business Profile",
+    title: "Google Launches Standalone Business Profile Reviews API (v1alpha): What Changed",
+    metaTitle: "Google Business Profile Reviews API (v1alpha) Guide",
+    metaDescription: "Google launched a standalone Business Profile Reviews API (v1alpha) with getReviewSummary and searchReviews. See what changed for local SEO teams.",
+    excerpt: "Google introduced an early-access v1alpha Business Profile Reviews API separate from legacy v4.9 methods, adding cross-location review search and a dedicated review summary endpoint.",
+    readTime: "5-minute read",
+    date: "2026-12-19",
+    dateModified: "2026-12-19T05:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Search, local SEO and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/local/google-business-profile-local-intent.webp",
+    tags: ["Google Business Profile", "Reviews API", "Local SEO", "Google Maps"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- Google released an early-access **\`v1alpha\` Business Profile Reviews API** under \`businessprofilereviews.googleapis.com\`, reported by Search Engine Roundtable on **December 18, 2026**.
+- Reviews are now separated into a standalone service instead of living solely inside the legacy \`v4.9\` Google My Business API.
+- New methods include **\`locations.searchReviews\`** across multiple locations and **\`locations.getReviewSummary\`** (average rating and review count without listing every review).
+- Single-location business owners do not need to take action—this release affects agencies, software vendors, and multi-location engineering teams.
+
+## What changed in \`v1alpha\`
+
+According to Google's [Reviews API documentation](https://developers.google.com/my-business/content/reviews-api), the standalone service uses the existing \`https://www.googleapis.com/auth/business.manage\` OAuth scope and identifies resources directly by location (\`locations/{locationId}/...\`) rather than requiring an account ID in primary paths.
+
+Key endpoints documented for \`v1alpha\`:
+
+- \`locations.reviews.list\` — Return paginated reviews for a verified location.
+- \`locations.reviews.get\` — Fetch a single review record.
+- \`locations.searchReviews\` — Search paginated reviews across multiple locations linked to an account.
+- \`locations.getReviewSummary\` — Retrieve aggregate \`averageRating\` and \`reviewCount\` directly.
+- \`locations.reviews.updateReply\` / \`deleteReply\` — Create, update, or remove owner responses.
+
+## Unverified location behavior and caveats
+
+Google documents strict handling for unverified locations: \`list\` returns an empty list (\`totalSize: 0\`), \`getReviewSummary\` returns \`0\` for both average rating and count, \`get\` and \`updateReply\` return \`NOT_FOUND\`, and \`deleteReply\` returns \`FAILED_PRECONDITION\`.
+
+Because this API is released under \`v1alpha\`, schemas and behavior remain subject to change before general availability. Google still requires an approved Google Cloud project with \`businessprofilereviews.googleapis.com\` enabled.
+
+## Practical takeaway for local SEO teams
+
+- **Agencies & tool builders:** Review the \`v1alpha\` contract and test \`getReviewSummary\` and \`searchReviews\` in a staging integration rather than immediately replacing stable \`v4.9\` production pipelines.
+- **Business owners:** No ranking change is announced. Continue earning steady, genuine reviews and replying promptly—or review our [Google Business Profile checklist](/resources/google-business-profile-checklist) and [Local SEO News & Updates hub](/resources/news/local-seo-updates).
+
+## Sources
+
+- [Work with review data (Business Profile Reviews API v1alpha)](https://developers.google.com/my-business/content/reviews-api) — Google Business Profile APIs.
+- [New Google Business Profiles Reviews API (v1alpha)](https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html) — Search Engine Roundtable, December 18, 2026.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Search updates, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-business-profile-reviews-api-v1alpha",
+    schemaType: "NewsArticle",
+    ogTitle: "Google Business Profile Reviews API (v1alpha) Guide",
+    ogDescription: "Google launched a standalone Business Profile Reviews API (v1alpha) with getReviewSummary and searchReviews. What changed for local SEO teams.",
+    twitterTitle: "Google Launches Business Profile Reviews API (v1alpha)",
+    twitterDescription: "New standalone service adds getReviewSummary and multi-location searchReviews—what local SEO teams and developers should know."
+  },
+  {
+    slug: "google-december-2026-spam-update-local-seo",
+    category: "SEO News — Local",
+    subcategory: "Google Search & Local SEO",
+    title: "Google December 2026 Spam Update Finished: What Local Sites Should Check",
+    metaTitle: "Google December 2026 Spam Update: Local SEO Checks",
+    metaDescription: "Google's December spam update ran Dec 8–9 globally. See what local businesses should review in Search Console—and what Google has not said about Maps.",
+    excerpt: "Google's Search Status Dashboard records the December 2026 spam update from Dec 8 to Dec 9, globally and across all languages. Here is a measured checklist for local landing pages, without assuming the update changed Maps rankings.",
+    readTime: "5-minute read",
+    date: "2026-12-14",
+    dateModified: "2026-12-14T12:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Search, local SEO and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/audiences/technical-seo-indexing-crisis.webp",
+    tags: ["Google spam update", "Local SEO", "Google Search Console", "Local landing pages"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- Google's Search Status Dashboard records the December 2026 spam update as starting on **December 8** and completing on **December 9, Pacific time**. Google says it applied globally and to all languages.
+- Google labels the incident as affecting Search **ranking**. It did not say the update specifically targeted local businesses or changed Google Maps and Business Profile rankings.
+- For local businesses, review organic performance for city and service pages in Search Console, and measure Business Profile calls, website clicks and directions separately.
+
+## What Google confirmed
+
+Google's [Search Status Dashboard](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) records the release at 12:29 a.m. Pacific on December 8 and marks the rollout complete at 4:45 a.m. Pacific on December 9. The notice says the spam update applies globally and to all languages. [Search Engine Land's coverage](https://searchengineland.com/google-december-2026-spam-update-done-rolling-out-504031) reports the completion and timeline.
+
+The official notice does not describe specific spam techniques, affected industries, or a separate effect on Google Maps. Do not treat a traffic movement as proof that the update caused it.
+
+## A practical check for local businesses
+
+Start with the organic pages that attract local-intent searches: city pages, service-area pages, location pages, and local guides. In Search Console, compare clicks and impressions before and after December 8–9, then inspect the affected query and page groups. Check whether the pages have distinct, useful local information and accurately describe the areas the business serves. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) explain the practices that can violate Search policies.
+
+Keep Google Business Profile performance in a separate view. Search Console measures Google Search results for your website; Business Profile reports cover actions on the profile. That separation helps diagnose whether a change is on the website's organic visibility, the profile, or both. Our [local SEO service overview](/services/local-seo) explains how website and profile work fit together, and the [free Google Business Profile checklist](/resources/google-business-profile-checklist) gives owners a practical profile review.
+
+## What not to infer
+
+The Dashboard confirms a global Search spam update, not a Maps-specific local ranking update. If your Map Pack visibility changed, assess local relevance, distance, profile accuracy, competition, and listing changes independently. Keep a note of the rollout dates in your reporting, but avoid large page rewrites based only on a coincident drop.
+
+For the continuing local-search timeline, see our [Local SEO News & Updates tracker](/resources/news/local-seo-updates) and the related report on [Google's new controls for Business Profile booking partners](/resources/news/google-business-profile-booking-partner-controls).
+
+## Sources
+
+- [December 2026 spam update incident](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) — Google Search Status Dashboard, December 8–9, 2026.
+- [Google December 2026 spam update done rolling out](https://searchengineland.com/google-december-2026-spam-update-done-rolling-out-504031) — Search Engine Land, December 2026.
+- [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies) — Google Search Central.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Search updates, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-december-2026-spam-update-local-seo",
+    schemaType: "NewsArticle",
+    ogTitle: "Google December 2026 Spam Update: Local SEO Checks",
+    ogDescription: "Google's December spam update ran Dec 8–9 globally. A careful review plan for local organic pages and Business Profile reporting.",
+    twitterTitle: "Google December 2026 Spam Update: What Local Sites Should Check",
+    twitterDescription: "The update affected Search ranking globally; Google did not say it changed Maps. Here's how local businesses can check their data."
+  },
+  {
+    slug: "google-business-profile-booking-partner-controls",
+    category: "SEO News — Local",
+    subcategory: "Google Business Profile",
+    title: "Google Gives Businesses More Control Over Booking Partners on Business Profiles",
+    metaTitle: "Google Adds Booking Partner Controls to Business Profiles",
+    metaDescription: "Google says owners can manage or opt out of appointment and reservation partners from their Business Profile. Check links and availability.",
+    excerpt: "Google's December 3 Business Profile bulletin says businesses can now manage or opt out of appointment and dining-reservation booking partners in their profile dashboard. Check which providers appear and whether their links work.",
+    readTime: "4-minute read",
+    date: "2026-12-14",
+    dateModified: "2026-12-14T12:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Business Profile, local search and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/news/local-business-owner-storefront.webp",
+    tags: ["Google Business Profile", "Local SEO", "Booking links", "Appointments"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- In its **December 3, 2026** Small Business Bulletin, Google said businesses can manage and opt out of specific appointment and dining-reservation booking partners from the Business Profile dashboard.
+- This gives eligible businesses a more direct way to review which booking providers appear on their profiles. Check the dashboard because feature availability can vary.
+- Google described this as a control and customer-experience update; the announcement does not say it changes local rankings.
+
+## What Google announced
+
+Google's [December Small Business Bulletin](https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed) says businesses can manage or opt out of specific reservation and appointment booking providers directly in their Business Profile dashboard. The bulletin frames the change as giving businesses more control over the booking links shown on Search and Maps.
+
+This is especially relevant to service businesses that accept consultations or appointments through a third-party provider. The control described in the bulletin is about the partner connection; it does not promise that every profile will show the same buttons or have identical availability.
+
+## What to check on your profile
+
+1. Open your Business Profile and review its booking or appointment section.
+2. Confirm each active provider is one your business uses and that its destination opens the correct booking page.
+3. Check availability, location, and service details with the provider so a customer is not sent to a stale or unavailable slot.
+4. Recheck the public profile on mobile after saving. The customer-facing button should lead to a working route.
+
+This announcement is a useful counterpart to the earlier reports of [Book Online buttons appearing on some profiles without owner setup](/resources/news/google-business-profile-book-online-buttons-added-automatically). That earlier report was unconfirmed; Google's December bulletin is the source for the new dashboard controls. For a broader audit, use our [Google Business Profile checklist](/resources/google-business-profile-checklist) and review how booking links fit into your [local SEO setup](/services/local-seo).
+
+## Does this affect rankings?
+
+Google's bulletin describes booking-partner management and customer choice, not a ranking signal. Treat it first as a conversion and profile-accuracy check. Keep following the [Local SEO News & Updates tracker](/resources/news/local-seo-updates) for documented changes to Business Profile and Maps.
+
+## Sources
+
+- [Google Small Business Bulletin: 2026 Profile Updates You Might Have Missed](https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed) — Google Business Profile Community, December 3, 2026.
+- [Manage your local business links](https://support.google.com/business/answer/6218037?hl=en) — Google Business Profile Help.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Business Profile changes, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-business-profile-booking-partner-controls",
+    schemaType: "NewsArticle",
+    ogTitle: "Manage Google Business Profile Booking Partners Directly",
+    ogDescription: "Google's December bulletin says owners can manage or opt out of appointment and reservation booking partners in their Business Profile dashboard.",
+    twitterTitle: "Google Adds Booking Partner Controls to Business Profiles",
+    twitterDescription: "Check your Business Profile's appointment and reservation partners, links and availability after Google's December update."
+  },
+  {
+    slug: "google-business-profile-facebook-messenger-chat",
+    category: "SEO News — Local",
+    subcategory: "Google Business Profile",
+    title: "Google Adds Facebook Messenger as a Google Business Profile Chat Option",
+    metaTitle: "Google Business Profile Adds Facebook Messenger Chat",
+    metaDescription: "Google's December bulletin says businesses can add Facebook Messenger to Business Profile chat, alongside text or WhatsApp where available.",
+    excerpt: "Google's December 3 bulletin says businesses can add Facebook Messenger as a direct chat option on their Business Profiles, alongside text or WhatsApp. Availability varies, so test the public customer journey and monitor the inbox.",
+    readTime: "4-minute read",
+    date: "2026-12-14",
+    dateModified: "2026-12-14T12:00:00.000Z",
+    author: {
+      name: "Mubashar Sharif",
+      role: "Founder & SEO Strategist",
+      bio: "Founder & SEO Strategist at SearchPrex, covering Google Business Profile, local search and practical organic growth.",
+      linkedIn: "https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/"
+    },
+    featured: true,
+    heroImage: "/images/news/customer-using-phone-at-cafe.webp",
+    tags: ["Google Business Profile", "Local SEO", "Facebook Messenger", "Customer messaging"],
+    stat: null,
+    toc: [],
+    content: `## Key takeaways
+
+- Google's **December 3, 2026** Business Profile bulletin says businesses can add Facebook Messenger as a direct chat option on a Business Profile.
+- Google says Messenger can be used as the primary chat option or alongside text or WhatsApp. Chat options are rolling out in select regions and may vary by profile.
+- This is a contact-path update, not a stated ranking change. Before enabling it, make sure the right team can respond in the Facebook Page inbox.
+
+## What changed
+
+In its [December Small Business Bulletin](https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed), Google announced Facebook Messenger as a chat option for Business Profiles. Google's setup instructions are: open the profile, choose **Edit profile**, open **Contact**, edit **Chat**, select Facebook Messenger, add the Messenger link (such as an m.me URL), and save. Google notes that chat options are rolling out across select regions and may differ by profile.
+
+## Make the new contact route useful
+
+Adding a button only helps if the customer reaches a monitored inbox. Confirm the Messenger link opens the correct business page, assign someone to respond, and set expectations for reply times. Test the public listing on a phone after saving. If your profile already offers text or WhatsApp, make sure staff know which inbox each new enquiry enters.
+
+This builds on Google's earlier [Message button expansion in Maps](/resources/news/local-seo-updates), which placed messaging more prominently beside other contact actions for eligible profiles. It also relates to the reported [WhatsApp button in local search panels](/resources/news/google-local-panel-whatsapp-button). Google did not say that adding Messenger improves rankings; treat this as a customer-access and response-workflow change.
+
+For the wider profile setup, use our [Google Business Profile checklist](/resources/google-business-profile-checklist) and see how profile work supports [local SEO services](/services/local-seo). Keep the [Local SEO News & Updates tracker](/resources/news/local-seo-updates) bookmarked for later feature and policy changes.
+
+## Sources
+
+- [Google Small Business Bulletin: 2026 Profile Updates You Might Have Missed](https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed) — Google Business Profile Community, December 3, 2026.
+- [Get started with AI-enabled messaging on your Business Profile](https://support.google.com/business/answer/17003851) — Google Business Profile Help.
+- [Send messages directly to businesses](https://support.google.com/maps/answer/9093589?hl=en) — Google Maps Help.
+
+---
+### About the Author
+**[Mubashar Sharif](https://www.linkedin.com/in/mubashar-sharif-senior-seo-analyst/)** is the founder of SearchPrex and writes about local search, Google Business Profile changes, and practical SEO implementation.`,
+    canonicalUrl: "https://www.searchprex.com/resources/news/google-business-profile-facebook-messenger-chat",
+    schemaType: "NewsArticle",
+    ogTitle: "Facebook Messenger Comes to Google Business Profile Chat",
+    ogDescription: "Google says businesses can add Messenger to Business Profile chat, with availability varying by region and profile.",
+    twitterTitle: "Google Business Profile Adds Facebook Messenger Chat",
+    twitterDescription: "Add the new chat route only after you verify the link and assign someone to monitor its inbox."
+  },
+  {
     "slug": "google-business-profile-book-online-buttons-added-automatically",
     "category": "SEO News — Local",
     "subcategory": "Google Business Profile",

@@ -6,7 +6,7 @@ export const NEWS_TOPIC_GUIDES = [
     category: "Local SEO",
     tagColor: "#c2410c",
     badge: "Pinned Pillar",
-    updatedDate: "Oct 11, 2026",
+    updatedDate: "Dec 18, 2026",
     description: "The latest Local SEO news and Google Business Profile updates, with dates, sources, confirmed guidance separated from reported tests, and practical checks for local businesses.",
   },
   {

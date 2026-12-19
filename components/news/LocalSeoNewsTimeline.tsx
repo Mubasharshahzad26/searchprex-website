@@ -37,6 +37,128 @@ export function localSeoNewsBrief(updates: LocalSeoNewsUpdate[]) {
 
 export const localSeoNewsUpdates: LocalSeoNewsUpdate[] = [
   {
+    date: "December 18, 2026",
+    status: "Confirmed",
+    title: "Google's December 2026 core update finishes rolling out",
+    summary:
+      "Google marked the December 2026 broad core update complete on the Search Status Dashboard on December 18, after starting on December 2 (pre-announced November 24). Google said it focused on better understanding longer, more complex questions and improving personalized results. Compare Search Console data after the rollout settles rather than reacting during holiday traffic shifts.",
+    href: "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+    source: "Google Search Status Dashboard",
+    topics: ["Local rankings", "AI search"],
+    trending: true,
+    image: "/images/about/founder-hands-on-strategy-desk.webp",
+    imageAlt: "SEO strategist reviewing a local business search performance report at a desk",
+    brief: "the December 2026 core update finished rolling out on December 18",
+    action: "wait for post-rollout data to settle before making drastic site edits, and keep service and location pages fresh ahead of the pre-announced January 2027 core update.",
+  },
+  {
+    date: "December 18, 2026",
+    status: "Confirmed",
+    title: "Google releases the Business Profile Reviews API (v1alpha)",
+    summary:
+      "Google launched a standalone Business Profile Reviews API (businessprofilereviews.googleapis.com, v1alpha) separate from legacy v4.9 methods. It adds a dedicated getReviewSummary endpoint, cross-location searchReviews, and simplified resource paths for reading reviews and managing replies. Early-access specs remain subject to change.",
+    href: "https://developers.google.com/my-business/content/reviews-api",
+    source: "Google Business Profile APIs",
+    topics: ["Google Business Profile", "Reviews"],
+    trending: true,
+    image: "/images/local/google-business-profile-local-intent.webp",
+    imageAlt: "A customer checking a local business listing on a phone outside a neighborhood storefront",
+    brief: "Google launched the standalone Business Profile Reviews API (v1alpha)",
+  },
+  {
+    date: "December 18, 2026",
+    status: "Reported behavior",
+    title: "Business logos appear next to Order Online links on Google Business Profiles",
+    summary:
+      "Search Engine Roundtable reports that Google can display a business's logo next to direct Order Online links inside local results and Google Business Profiles instead of a generic globe icon. Check your direct ordering link and ensure your site serves a clean square favicon.",
+    href: "https://www.seroundtable.com/google-local-order-online-logo-links-42788.html",
+    source: "Search Engine Roundtable",
+    topics: ["Google Business Profile", "Google Maps"],
+    image: "/images/news/local-business-owner-storefront.webp",
+    imageAlt: "A local business owner standing outside a neighborhood storefront",
+    brief: "business logos were reported appearing beside direct Order Online links",
+  },
+  {
+    date: "December 17, 2026",
+    status: "Google Help guidance",
+    title: "Newly verified listings may take up to 30 days to show consistently",
+    summary:
+      "Search Engine Roundtable reports that Google's documentation now states a new or recently verified Business Profile can take up to 30 days to appear consistently in Google Search and Maps results. Allow a full month after verification before diagnosing a visibility problem.",
+    href: "https://www.seroundtable.com/google-maps-listings-30-days-42780.html",
+    source: "Search Engine Roundtable",
+    topics: ["Google Business Profile", "Google Maps", "Local rankings"],
+    image: "/images/case-studies/dolls-cleaning-local-van.webp",
+    imageAlt: "A local home-service team beside its service van in a neighborhood",
+    brief: "newly verified profiles may take up to 30 days to display consistently",
+  },
+  {
+    date: "December 16, 2026",
+    status: "Confirmed",
+    title: "Google pre-announces the January 2027 core update with a freshness focus",
+    summary:
+      "Two days before completing the December rollout, Google pre-announced the January 2027 core update on the Search Status Dashboard. It applies globally across all languages and emphasizes freshness, particularly for longer, more complex questions.",
+    href: "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+    source: "Google Search Status Dashboard",
+    topics: ["Local rankings", "AI search"],
+    trending: true,
+    image: "/images/about/founder-hands-on-strategy-desk.webp",
+    imageAlt: "SEO strategist reviewing a local business search performance report at a desk",
+    brief: "Google pre-announced the January 2027 core update focused on freshness",
+  },
+  {
+    date: "December 9, 2026",
+    status: "Confirmed",
+    title: "December 2026 spam update concludes after roughly one day",
+    summary:
+      "Google's fifth confirmed spam update of 2026 began December 8 and concluded December 9 on the Search Status Dashboard, overlapping with the December core update. Review location and service pages for doorway or scaled thin content violations if organic traffic dropped during that window.",
+    href: "/resources/news/google-december-2026-spam-update-local-seo",
+    source: "SearchPrex analysis & Google Search Status Dashboard",
+    topics: ["Local rankings"],
+    image: "/images/audiences/local-contractor-garage.webp",
+    imageAlt: "A local service business owner reviewing work details with his team",
+    brief: "the December 2026 spam update finished rolling out on December 9",
+  },
+  {
+    date: "December 3, 2026",
+    status: "Confirmed",
+    title: "Google adds Messenger chat and booking-partner controls to Business Profiles",
+    summary:
+      "Google's December Small Business Bulletin says businesses can add Facebook Messenger as a direct chat option and manage or opt out of appointment and dining-reservation booking partners from the profile dashboard. Availability varies by region and profile.",
+    href: "https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed",
+    source: "Google Business Profile Community",
+    topics: ["Google Business Profile"],
+    image: "/images/news/local-business-owner-storefront.webp",
+    imageAlt: "A local business owner standing outside a neighborhood storefront",
+    brief: "Google added Messenger chat and booking-partner controls",
+  },
+  {
+    date: "November 24, 2026",
+    status: "Confirmed",
+    title: "Google simplifies Business Profile appeals into a single form",
+    summary:
+      "Search Engine Roundtable reports that Google replaced the multi-step Business Profile appeals workflow with a single form, making suspension and reinstatement submissions faster and simpler. Compile all supporting documentation before submitting because the one-appeal policy remains strict.",
+    href: "https://www.seroundtable.com/google-business-profiles-appeals-form-simplified-42593.html",
+    source: "Search Engine Roundtable",
+    topics: ["Google Business Profile"],
+    trending: true,
+    image: "/images/locations/cleveland-law-consultation.webp",
+    imageAlt: "Local business professionals reviewing customer information together",
+    brief: "Google simplified Business Profile appeals into a single form",
+  },
+  {
+    date: "November 24, 2026",
+    status: "Confirmed",
+    title: "November 2026 core update finishes rolling out after 14 days",
+    summary:
+      "Google confirmed on the Search Status Dashboard that the November 2026 core update ran globally from November 10 to November 24. Local businesses were reassessed inside this broad update alongside organic web pages.",
+    href: "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
+    source: "Google Search Status Dashboard",
+    topics: ["Local rankings"],
+    image: "/images/about/founder-hands-on-strategy-desk.webp",
+    imageAlt: "SEO strategist reviewing a local business search performance report at a desk",
+    brief: "the November 2026 core update concluded on November 24",
+  },
+  {
     date: "November 9, 2026",
     status: "Reported behavior",
     title: "Book Online buttons are appearing on some Business Profiles without owner setup",
@@ -92,6 +214,19 @@ export const localSeoNewsUpdates: LocalSeoNewsUpdate[] = [
     image: "/images/news/local-business-owner-storefront.webp",
     imageAlt: "A local business owner standing outside a neighborhood storefront",
     brief: "Google published a help document on managing offers",
+  },
+  {
+    date: "October 29, 2026",
+    status: "Confirmed",
+    title: "Google opens invite-only AI-powered messaging pilot for Business Profiles",
+    summary:
+      "Google's community activation guide and Search Engine Roundtable describe an invite-only AI messaging pilot over RCS for select categories and regions. Activation requires separate business confirmation including Privacy Policy/Terms links and a Federal EIN or equivalent ID. Owners can take over chats manually at any time.",
+    href: "https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html",
+    source: "Search Engine Roundtable",
+    topics: ["Google Business Profile", "AI search"],
+    image: "/images/local/google-business-profile-local-intent.webp",
+    imageAlt: "A customer checking a local business listing on a phone outside a neighborhood storefront",
+    brief: "Google opened an invite-only AI-powered messaging pilot for Business Profiles",
   },
   {
     date: "October 23, 2026",
@@ -186,7 +321,7 @@ export default function LocalSeoNewsTimeline() {
       className="mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-7"
     >
       <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
-        Updated October 24, 2026 · Sources checked
+        Updated {localSeoNewsUpdates[0]?.date ?? "December 18, 2026"} · Sources checked
       </p>
       <h2
         id="local-seo-news-timeline"

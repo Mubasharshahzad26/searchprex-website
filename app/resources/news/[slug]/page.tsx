@@ -19,7 +19,6 @@ export const revalidate = 3600;
 import { localNewsArticles, localNewsLastUpdated } from "@/lib/local-news-freshness";
 
 const SITE = "https://www.searchprex.com";
-const LOCAL_SEO_NEWS_UPDATED_AT = "2026-10-24T12:00:00.000Z";
 
 const LOCAL_SEO_NEWS_DESCRIPTION =
   "Local SEO news and Google Business Profile updates, with verified sources and practical advice for local businesses.";
@@ -105,7 +104,7 @@ async function getPostData(rawSlug: string) {
         date: dbPost.publishedAt ? dbPost.publishedAt.toISOString().split("T")[0] : dbPost.createdAt.toISOString().split("T")[0],
         dateModified:
           dbPost.slug === "local-seo-updates"
-            ? LOCAL_SEO_NEWS_UPDATED_AT
+            ? localNewsLastUpdated()
             : dbPost.updatedAt.toISOString(),
         author: dbPost.author === "SearchPrex News Desk"
           ? {
@@ -289,6 +288,33 @@ export function generateStaticParams() {
 async function getRelatedSpokes(currentSlug: string) {
   if (currentSlug === "local-seo-updates") {
     return [
+      {
+        slug: "google-december-2026-spam-update-local-seo",
+        href: "/resources/news/google-december-2026-spam-update-local-seo",
+        title: "Google December 2026 Spam Update Finished: What Local Sites Should Check",
+        category: "Local",
+        subcategory: "",
+        readTime: "5-minute read",
+        heroImage: "/images/audiences/technical-seo-indexing-crisis.webp",
+      },
+      {
+        slug: "google-business-profile-booking-partner-controls",
+        href: "/resources/news/google-business-profile-booking-partner-controls",
+        title: "Google Gives Businesses More Control Over Booking Partners on Business Profiles",
+        category: "Local",
+        subcategory: "",
+        readTime: "4-minute read",
+        heroImage: "/images/news/local-business-owner-storefront.webp",
+      },
+      {
+        slug: "google-business-profile-facebook-messenger-chat",
+        href: "/resources/news/google-business-profile-facebook-messenger-chat",
+        title: "Google Adds Facebook Messenger as a Google Business Profile Chat Option",
+        category: "Local",
+        subcategory: "",
+        readTime: "4-minute read",
+        heroImage: "/images/news/customer-using-phone-at-cafe.webp",
+      },
       {
         slug: "google-business-profile-four-days-suggested-edits",
         href: "/resources/news/google-business-profile-four-days-suggested-edits",
@@ -511,13 +537,29 @@ export default async function NewsSpokePage({ params }: { params: Promise<{ slug
         ...(post.slug === "local-seo-updates"
           ? {
               citation: [
+                "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+                "https://developers.google.com/my-business/content/reviews-api",
+                "https://www.seroundtable.com/google-business-profiles-reviews-api-v1alpha-42790.html",
+                "https://www.seroundtable.com/google-local-order-online-logo-links-42788.html",
+                "https://www.seroundtable.com/google-maps-listings-30-days-42780.html",
+                "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+                "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+                "https://searchengineland.com/google-december-2026-spam-update-done-rolling-out-504031",
+                "https://support.google.com/business/thread/480040343/google-small-business-bulletin-%E2%9C%A8-2026-profile-updates-you-might-have-missed",
+                "https://www.seroundtable.com/google-business-profiles-appeals-form-simplified-42593.html",
+                "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
+                "https://www.seroundtable.com/google-business-profiles-adding-booking-links-42477.html",
+                "https://www.searchenginejournal.com/google-gemini-business-profile-workspace-2/596120/",
+                "https://www.seroundtable.com/google-maps-messaging-android-ios-42472.html",
+                "https://support.google.com/business/answer/18888417?hl=en",
                 "https://www.seroundtable.com/google-business-profiles-new-performance-reports-42367.html",
                 "https://www.seroundtable.com/google-local-panel-layout-42356.html",
                 "https://www.seroundtable.com/google-posts-higher-42319.html",
                 "https://support.google.com/business/answer/3480441?hl=en",
                 "https://support.google.com/business/answer/3039617?hl=en-en",
+                "https://www.seroundtable.com/google-business-profiles-ai-powered-messaging-42419.html",
+                "https://support.google.com/business/community-guide/476183887/how-to-activate-ai-powered-messaging-on-your-google-business-profile?hl=en",
                 "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu",
-                "https://support.google.com/business/answer/3480441",
                 "https://www.seroundtable.com/google-maps-account-reviews-42186.html",
                 "https://www.seroundtable.com/google-business-profiles-4-days-42139.html",
                 "https://www.seroundtable.com/google-local-knowledge-panel-ai-overview-42105.html",

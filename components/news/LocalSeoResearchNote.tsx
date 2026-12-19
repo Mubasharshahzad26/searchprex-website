@@ -3,9 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const CHECKS = [
-  { title: "Send your profile a test message", body: "See which channel it reaches and how long a reply takes." },
-  { title: "Look up your profile in Search", body: "Check for offers you did not create." },
-  { title: "Check who gets Google’s notifications", body: "You have four days to review certain suggested edits." },
+  { title: "Wait before judging December core update swings", body: "The core update ended Dec 18 and overlapped the Dec 8–9 spam update. Compare post-rollout baselines once holiday traffic settles." },
+  { title: "Refresh core service and city pages before January", body: "Google's pre-announced January 2027 core update focuses on freshness and longer, more complex questions." },
+  { title: "Audit holiday hours, bookings, and notifications", body: "Click any Book Online or Order Online button on your profile, and watch email notifications for the 4-day suggested-edit window." },
   { title: "Compare your name, address and phone number", body: "They should match on your website, your profile and your listings." },
 ];
 
@@ -38,15 +38,15 @@ export default function LocalSeoResearchNote() {
           </span>
           <p className="text-xs font-bold uppercase leading-5 tracking-[0.14em] text-emerald-800">
             Field note · Mubashar Sharif
-            <span className="block font-medium normal-case tracking-normal text-slate-500">November 7, 2026</span>
+            <span className="block font-medium normal-case tracking-normal text-slate-500">December 19, 2026</span>
           </p>
         </div>
 
         <h2 id="local-seo-field-note" className="mt-4 text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">
-          What this month’s changes mean for your business
+          What December’s changes mean for your business
         </h2>
         <p className="mt-3 text-base leading-7 text-slate-700">
-          Most updates on this page won’t move your rankings. They change how customers reach you, so I would check these first:
+          Most updates on this page don’t require a panic rebuild. They affect how you measure swings and protect conversions, so I would check these first:
         </p>
 
         <ol className="mt-5 grid gap-3 sm:grid-cols-2">
